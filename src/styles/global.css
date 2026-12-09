@@ -648,3 +648,68 @@ html:not(.js) [data-facet-set] {
   border-radius: 50%;
   cursor: pointer;
 }
+
+/* ---------- en fin de volet : passer à l'autre facette ---------- */
+.other__btn {
+  --side: var(--blue);
+  --side-dark: var(--blue-dark);
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.6rem) clamp(1rem, 3.5vw, 2.5rem);
+  color: var(--paper);
+  text-align: left;
+  background-color: var(--side);
+  background-image: radial-gradient(rgb(0 0 0 / 0.13) 22%, transparent 0);
+  background-size: 12px 12px;
+  border: var(--line) solid var(--ink);
+  border-radius: 1.5rem;
+  box-shadow: 0 0.5rem 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.other__btn--red {
+  --side: var(--red);
+  --side-dark: var(--red-dark);
+}
+
+.other__btn:hover {
+  background-color: var(--side-dark);
+  box-shadow: 0 0.3rem 0 var(--ink);
+  transform: translateY(0.2rem);
+}
+
+.other__btn:active {
+  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(0.5rem);
+}
+
+.other__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.other__title {
+  display: block;
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.3rem var(--ink);
+  paint-order: stroke fill;
+}
+
+.other__title svg {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  stroke: var(--paper);
+  stroke-width: 3;
+  filter: drop-shadow(1px 1px 0 var(--ink)) drop-shadow(-1px -1px 0 var(--ink)) drop-shadow(1px -1px 0 var(--ink))
+    drop-shadow(-1px 1px 0 var(--ink));
+}

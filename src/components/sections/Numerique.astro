@@ -77,18 +77,19 @@ const outils = [
   { label: 'Agents IA', items: ['Claude Code', 'Codex', 'Antigravity'] },
   { label: 'Web et mobile', items: ['TypeScript', 'Next.js', 'React', 'React Native', 'Node.js'] },
   { label: 'Données et cloud', items: ['Cloudflare Workers', 'Vercel', 'MongoDB', 'SQL', 'Firebase', 'Stripe'] },
-  { label: 'Sites et contenus', items: ['Payload CMS', 'WordPress', 'WooCommerce'] },
+  { label: 'Sites et contenus', items: ['Payload CMS', 'WordPress', 'Référencement (SEO)'] },
   { label: 'Infrastructure', items: ['TrueNAS', 'Docker', 'Nginx', 'GitHub Actions', 'Tailscale'] },
 ];
 ---
 
 <div class="facet" data-panel="numerique">
-  <section class="wrap section section--first" id="numerique">
+  <section class="wrap section section--first">
     <div class="intro panel panel--blue">
       <p class="tag tag--paper">Chef de projet IT &amp; IA</p>
       <p class="intro__lead">
-        Je transforme un besoin en produit en service : application web ou mobile, site, automatisation. Je cadre, je
-        pilote la réalisation avec des agents IA de développement, et je réponds de ce qui part en production.
+        Je transforme un besoin en produit qui fonctionne : application web ou mobile, site, automatisation, serveur,
+        base de données. Je cadre le projet, je pilote la réalisation avec des agents IA de développement et je
+        garantis la qualité de ce qui est mis en ligne.
       </p>
       <dl class="intro__facts">
         <div><dt>Poste actuel</dt><dd>Chef de projet IT chez NX Creative, depuis 2021</dd></div>
@@ -122,8 +123,7 @@ const outils = [
           class="hop__tv"
           src={hopHopHop.shots.ascension}
           alt="Hop Hop Hop sur la télé pendant une partie : la question, les réponses et l'échelle des points"
-          caption="Sur la télé : la question en cours et le classement"
-          widths={[480, 720, 960]}
+          widths={[480, 720, 960, 1280]}
           sizes="(min-width: 52rem) 44rem, 92vw"
           eager
         />
@@ -131,8 +131,7 @@ const outils = [
           class="hop__phone"
           src={hopHopHop.shots.telephone}
           alt="Hop Hop Hop sur le téléphone d'un joueur : la question et ses réponses"
-          caption="Sur le téléphone du joueur"
-          widths={[195, 389]}
+          widths={[195, 390]}
           sizes="(min-width: 52rem) 13rem, 45vw"
           eager
         />
@@ -170,8 +169,8 @@ const outils = [
           </p>
         </div>
         <div class="hop__more">
-          <Shot src={hopHopHop.shots.salle} alt="La salle d'attente sur la télé : un mini-golf pour patienter et le QR code pour rejoindre la partie" caption="La salle d'attente et son QR code" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
-          <Shot src={hopHopHop.shots.buzzer} alt="Le jeu « Qui buzze le premier ? » sur la télé, avec le classement des joueurs" caption="Un des onze jeux" widths={[480, 960]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <Shot src={hopHopHop.shots.salle} alt="La salle d'attente sur la télé : un mini-golf pour patienter et le QR code pour rejoindre la partie" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <Shot src={hopHopHop.shots.roueMise} alt="La roue des thèmes : le thème tiré au sort et la mise à choisir" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
         </div>
       </div>
     </article>
@@ -186,7 +185,7 @@ const outils = [
       <div class="section-head">
         <h2>Ma méthode avec les agents IA</h2>
         <p>
-          Les agents écrivent le code. Je décide de ce qui est construit et je réponds de ce qui est livré : chaque
+          Les agents écrivent le code. Je décide de ce qui est construit et je garantis ce qui est livré : chaque
           changement passe par des tests automatisés, une intégration continue bloquante et ma validation.
         </p>
       </div>
@@ -232,11 +231,11 @@ const outils = [
         </li>
       </ol>
 
-      <Shot class="serveur__dash" src={dashboard} alt="Tableau de bord TrueNAS du serveur : processeur, mémoire, stockage et applications" caption="Le tableau de bord du serveur, sous TrueNAS" widths={[480, 800, 1200, 1723]} sizes="(min-width: 80rem) 72rem, 92vw" />
+      <Shot class="serveur__dash" src={dashboard} alt="Tableau de bord TrueNAS du serveur : processeur, mémoire, stockage et applications" widths={[480, 800, 1200, 1723]} sizes="(min-width: 80rem) 72rem, 92vw" />
 
       <div class="serveur">
         <div class="serveur__media">
-          <Shot src={boitier} alt="Le serveur ouvert pendant le montage : carte mère, ventilateurs et baies de disques" caption="Le serveur pendant son montage" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 32rem, 92vw" />
+          <Shot src={boitier} alt="Le serveur ouvert pendant le montage : carte mère, ventilateurs et baies de disques" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 32rem, 92vw" />
         </div>
         <ul class="serveur__list">
           {
@@ -310,6 +309,13 @@ const outils = [
       </ul>
     </div>
   </section>
+
+  <div class="wrap section other">
+    <button class="other__btn other__btn--red" type="button" data-facet-set="evenementiel" data-from="nav">
+      <span class="other__label">Vous avez vu le numérique</span>
+      <span class="other__title">Voir le côté événementiel <Icon name="arrow" /></span>
+    </button>
+  </div>
 </div>
 
 <style>

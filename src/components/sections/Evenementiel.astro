@@ -36,24 +36,25 @@ const croisements = [
 ];
 
 const outils = [
-  { label: 'Scène', items: ['Resolume', 'Rekordbox', 'OBS'] },
+  { label: 'DJ et VJ', items: ['Resolume', 'Rekordbox', 'OBS'] },
   { label: 'Image et son', items: ['Premiere Pro', 'After Effects', 'Blender', 'Photoshop', 'Canva', 'FL Studio'] },
   { label: 'Organisation', items: ['Notion', 'Trello'] },
 ];
 ---
 
 <div class="facet" data-panel="evenementiel">
-  <section class="wrap section section--first" id="evenementiel">
+  <section class="wrap section section--first">
     <div class="intro panel panel--red">
-      <p class="tag tag--paper">Association, Club Med, scène</p>
+      <p class="tag tag--paper">Association, Club Med, DJ et VJ</p>
       <p class="intro__lead">
         Co-fondateur d'une association de soirées électroniques à Lille, une saison d'événements au Club Med, DJ et VJ.
-        Je tiens un planning, une équipe technique et une salle pleine.
+        Je tiens un planning, une équipe technique et une salle pleine, et je réalise les tournages de mes sessions
+        live.
       </p>
       <dl class="intro__facts">
         <div><dt>Association</dt><dd>Merci Lille, co-fondateur depuis 2023</dd></div>
         <div><dt>Saison</dt><dd>Club Med, Alpes italiennes, été 2026</dd></div>
-        <div><dt>Scène</dt><dd>DJ et VJ, sous le nom de Rapture</dd></div>
+        <div><dt>DJ, VJ, tournages</dt><dd>Sous le nom de Rapture : sets, visuels en direct, sessions filmées</dd></div>
       </dl>
       <p class="btn-row">
         <a class="btn btn--paper" href={site.cv.evenementiel} download data-track="cv-evenementiel"><Icon name="download" />Mon CV (PDF)</a>
@@ -73,7 +74,7 @@ const outils = [
         <ul class="bullets">
           <li>Organisation des soirées, de la préparation au démontage.</li>
           <li>Communication : site, affiches, vidéos, identité visuelle.</li>
-          <li>Sur scène : DJ sets et visuels projetés en direct.</li>
+          <li>DJ sets et visuels projetés en direct pendant les soirées.</li>
           <li>Outils internes : site, espace d'administration, alerte à chaque billet vendu.</li>
         </ul>
         <p class="btn-row">
@@ -116,7 +117,7 @@ const outils = [
           J'anime des soirées de plusieurs heures avec Hop Hop Hop, le jeu multijoueur que j'ai conçu : les téléphones
           servent de manettes, la télé d'écran commun, et je tiens le micro.
         </p>
-        <Shot src={hopHopHop.shots.buzzer} alt="Le jeu « Qui buzze le premier ? » de Hop Hop Hop affiché sur la télé" widths={[480, 960]} sizes="(min-width: 52rem) 30rem, 92vw" />
+        <Shot src={hopHopHop.shots.roue} alt="La roue des thèmes de Hop Hop Hop, prête à être lancée" widths={[480, 800, 1312]} sizes="(min-width: 52rem) 34rem, 92vw" />
         <p><a class="more" href="#hop-hop-hop">Voir Hop Hop Hop <Icon name="arrow" /></a></p>
       </article>
     </div>
@@ -144,7 +145,7 @@ const outils = [
   <section class="wrap section" id="scene">
     <div class="panel panel--ink">
       <div class="section-head">
-        <h2>Sur scène : VJ et DJ</h2>
+        <h2>DJ et VJ</h2>
         <p>
           Je prépare les visuels et je les mixe en direct sur Resolume, calés sur la musique. Je joue aussi comme DJ.
         </p>
@@ -180,21 +181,19 @@ const outils = [
       <div class="image-grid">
         <figure class="image-grid__model">
           <Model3D src="/models/merci-lille.glb" poster="/models/merci-lille.jpg" label="Logo de Merci Lille en 3D, modélisé sur Blender" />
-          <figcaption>Le logo de Merci Lille, modélisé sur Blender. Il se manipule à la souris ou au doigt.</figcaption>
         </figure>
         <figure>
-          <LazyVideo name="logo-animation" width={720} height={1280} label="Animation du logo Merci Lille" />
-          <figcaption>Animation du logo, After Effects</figcaption>
+          <LazyVideo name="logo-animation" width={720} height={1280} label="Animation du logo Merci Lille, réalisée sur After Effects" />
         </figure>
         <figure>
-          <LazyVideo name="timelapse" width={720} height={1280} label="Timelapse monté pour l'association" />
-          <figcaption>Timelapse, Premiere Pro</figcaption>
+          <LazyVideo name="timelapse" width={720} height={1280} label="Timelapse monté sur Premiere Pro pour l'association" />
         </figure>
       </div>
 
       <h3 class="sub">Tournages</h3>
       <p class="sub__text">
-        J'ai réalisé et monté trois sessions live filmées en extérieur, avec une équipe de deux à trois personnes.
+        Je réalise et je monte les tournages de mes sessions live, sur ma musique : trois sessions filmées en
+        extérieur, avec une équipe de deux à trois personnes.
       </p>
       <div class="tournages">
         <Embed kind="youtube" id="Eh2lKlefjns" title="DJ set bass music en plein air" poster={ytTournage1} />
@@ -273,6 +272,13 @@ const outils = [
       </div>
     </div>
   </section>
+
+  <div class="wrap section other">
+    <button class="other__btn other__btn--blue" type="button" data-facet-set="numerique" data-from="nav">
+      <span class="other__label">Vous avez vu l'événementiel</span>
+      <span class="other__title">Voir le côté numérique <Icon name="arrow" /></span>
+    </button>
+  </div>
 </div>
 
 <style>
@@ -487,12 +493,9 @@ const outils = [
 
   @media (min-width: 52rem) {
     .image-grid {
-      grid-template-columns: minmax(0, 1fr) 13.5rem 13.5rem;
-      align-items: start;
-    }
-
-    .image-grid__model {
-      grid-column: 1;
+      grid-template-columns: repeat(2, minmax(0, 20rem));
+      justify-content: center;
+      gap: 1.5rem;
     }
   }
 

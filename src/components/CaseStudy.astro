@@ -27,7 +27,7 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
             shot.kind === 'phone'
               ? '(min-width: 52rem) 14rem, 42vw'
               : layout === 'mixed'
-                ? '(min-width: 52rem) 54rem, 92vw'
+                ? '(min-width: 52rem) 36rem, 80vw'
                 : '(min-width: 52rem) 40rem, 92vw'
           }
         />
@@ -85,16 +85,6 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
     .case--flip .case__media {
       order: 2;
     }
-
-    /* capture large + téléphone : les images prennent toute la largeur, le texte passe dessous */
-    .case--mixed {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .case--mixed .case__body {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 1rem 2.5rem;
-    }
   }
 
   .case__media {
@@ -108,25 +98,33 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
     justify-content: center;
   }
 
-  .case__media--mixed :global(.case__shot--phone) {
-    max-width: 12rem;
+  /* une capture large, et le téléphone posé devant son bord droit */
+  .case__media--mixed {
+    grid-template-columns: minmax(0, 1fr) 29%;
+    gap: 0;
+    align-items: center;
   }
 
-  /* une capture large et un téléphone côte à côte, à la même hauteur */
-  @media (min-width: 40rem) {
-    .case__media--mixed {
-      grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr);
-    }
+  .case__media--mixed :global(.case__shot--wide) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-right: 13%;
+  }
 
-    .case__media--mixed :global(.case__shot--phone) {
-      max-width: none;
-    }
+  .case__media--mixed :global(.case__shot--phone) {
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1;
+  }
 
-    .case__media--mixed :global(.case__shot--wide img) {
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      object-position: top;
-    }
+  .case__media--mixed :global(.case__shot--phone .frame) {
+    box-shadow: -0.4rem 0.4rem 0 rgb(11 11 12 / 0.35);
+  }
+
+  /* la loupe de la capture large passe à gauche, hors du téléphone */
+  .case__media--mixed :global(.case__shot--wide .shot__zoom) {
+    right: auto;
+    left: 0.5rem;
   }
 
   .case :global(.case__shot--phone .frame) {

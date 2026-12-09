@@ -20,7 +20,7 @@ function facetOf(element: Element | null): Facet | null {
 
 function setFacet(facet: Facet): void {
   root.dataset.facet = facet;
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-facet-set]')) {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-facet-set][aria-pressed]')) {
     button.setAttribute('aria-pressed', String(button.dataset.facetSet === facet));
   }
 }
@@ -46,9 +46,9 @@ export function initFacets(): void {
       setFacet(facet);
       history.replaceState(null, '', `#${facet}`);
       window.dispatchEvent(new CustomEvent('track', { detail: { name: `facette_${facet}` } }));
-      const start = document.getElementById(facet);
-      // depuis la barre, on ramène le lecteur au début de la facette choisie
-      if (start && (button.dataset.from === 'nav' || start.getBoundingClientRect().top < 0)) scrollToElement(start);
+      // depuis la barre ou le bas de page, on ramène le lecteur sur les deux boutons de choix
+      const choice = document.getElementById('choix');
+      if (choice && button.dataset.from === 'nav') scrollToElement(choice);
     });
   }
 
@@ -69,8 +69,15 @@ export function initFacets(): void {
   });
 
   // arrivée directe ou retour arrière sur une ancre
-  const syncWithHash = (scroll: boolean) => {
+  const syncWithHash = (scroll: boolean, fromHistory = false) => {
     const id = decodeURIComponent(location.hash.slice(1));
+    // #numerique et #evenementiel désignent la facette elle-même, pas une section
+    if (id === 'numerique' || id === 'evenementiel') {
+      setFacet(id);
+      const choice = document.getElementById('choix');
+      if (scroll && fromHistory && choice) scrollToElement(choice);
+      return;
+    }
     const target = id ? document.getElementById(id) : null;
     const facet = facetOf(target);
     if (facet) setFacet(facet);
@@ -89,7 +96,7 @@ export function initFacets(): void {
       { once: true },
     );
   }
-  window.addEventListener('popstate', () => syncWithHash(true));
+  window.addEventListener('popstate', () => syncWithHash(true, true));
 
   // section en cours de lecture dans la barre de navigation
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];

@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
 
 import hopSalle from '../assets/projects/hophophop-tv-salle.png';
-import hopAscension from '../assets/projects/hophophop-tv-ascension.jpg';
-import hopPanel from '../assets/projects/hophophop-tv-panel.jpg';
-import hopBuzzer from '../assets/projects/hophophop-tv-buzzer.jpg';
-import hopTelephone from '../assets/projects/hophophop-tel-question.jpg';
+import hopAscension from '../assets/projects/hophophop-tv-ascension.png';
+import hopRoue from '../assets/projects/hophophop-roue.png';
+import hopRoueMise from '../assets/projects/hophophop-roue-mise.png';
+import hopTelephone from '../assets/projects/hophophop-tel-question.png';
 import nikitaAccueil from '../assets/projects/nikita-accueil.jpg';
 import nikitaRecette from '../assets/projects/nikita-recette.jpg';
 import pronoFr from '../assets/projects/prono-fr.png';
@@ -70,8 +70,8 @@ export const hopHopHop = {
   points: [
     "Temps réel sur Cloudflare : chaque partie est une salle isolée, le serveur fait autorité et les téléphones affichent.",
     "Pensé pour le terrain : avec ou sans télé, un téléphone par joueur ou un seul pour tous, avec ou sans présentateur.",
-    "Un mode hors ligne sur réseau local, pour les salles sans connexion.",
-    'Comptes par lien magique et abonnement Stripe.',
+    "Un mode hors ligne : sans Internet, la partie tourne sur le Wi-Fi local.",
+    'Connexion sans mot de passe, par un lien reçu par e-mail. Abonnement géré avec Stripe.',
   ],
   stack: ['TypeScript', 'Next.js', 'React', 'Cloudflare Workers', 'Durable Objects', 'D1 + Drizzle', 'Stripe', 'Playwright', 'Vercel'],
   links: [{ label: 'Jouer à Hop Hop Hop', href: 'https://gameroom.fouzi-dev.fr/' }],
@@ -79,8 +79,8 @@ export const hopHopHop = {
     ascension: hopAscension,
     telephone: hopTelephone,
     salle: hopSalle,
-    panel: hopPanel,
-    buzzer: hopBuzzer,
+    roue: hopRoue,
+    roueMise: hopRoueMise,
   },
 } as const;
 
@@ -103,8 +103,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Zod', 'Vercel'],
     links: [{ label: 'Voir le jeu', href: 'https://prono-qr-code.vercel.app/' }],
     shots: [
-      { src: pronoAdmin, alt: "Tableau de bord du jeu de pronostics : paris ouverts, compteur de participants, validation par la liste des présents (données de démonstration)", kind: 'wide', caption: "Le tableau de bord de l'équipe" },
-      { src: pronoFr, alt: 'Le jeu sur téléphone : choix du score France–Espagne et lots à gagner', kind: 'phone', caption: 'Côté client' },
+      { src: pronoAdmin, alt: "Tableau de bord du jeu de pronostics : paris ouverts, compteur de participants, validation par la liste des présents (données de démonstration)", kind: 'wide' },
+      { src: pronoFr, alt: 'Le jeu sur téléphone : choix du score France–Espagne et lots à gagner', kind: 'phone' },
     ],
   },
   {
@@ -113,13 +113,13 @@ export const caseStudies: CaseStudy[] = [
     tag: 'Site client',
     period: '2026',
     pitch:
-      "La refonte du site d'une diététicienne installée en Belgique. Son ancien site Wix laisse place à un site rapide, qu'elle met à jour elle-même.",
+      "La refonte du site d'une diététicienne installée en Belgique. Son ancien site Wix laisse place à un site rapide, avec un outil de gestion de contenu construit pour elle.",
     role: 'Interlocuteur unique de la cliente : audit, devis, maquettes, réalisation, mise en ligne.',
     result: "Affichage sur mobile passé de 31,5 secondes à moins de 2,5. Les 31 contenus existants repris sans perte de référencement.",
     points: [
       'Audit du site existant, cahier des charges et trois maquettes avant la première ligne de code.',
       'Une redirection pour chaque ancienne adresse, des données structurées pour Google.',
-      'Un espace de gestion en français : la cliente publie ses articles et ses recettes sans moi.',
+      "Un outil de gestion sur mesure, construit avec Payload CMS : aussi simple qu'un WordPress, mais taillé pour son activité. Elle modifie ses textes et publie ses articles et ses recettes sans moi.",
     ],
     stack: ['Next.js', 'Payload CMS', 'React', 'TypeScript', 'SQLite', 'Cloudflare R2'],
     links: [{ label: 'Voir le site', href: 'https://www.nikitabroux-dieteticienne.be/' }],
