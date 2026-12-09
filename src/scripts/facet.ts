@@ -107,21 +107,7 @@ export function initFacets(): void {
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
     const active = atBottom && byId.has('contact') ? 'contact' : [...byId.keys()].filter((id) => visible.has(id)).pop();
     for (const [id, link] of byId) {
-      const isActive = id === active;
-      if (isActive && link.getAttribute('aria-current') !== 'true') {
-        // sur téléphone, la ligne des sections défile pour garder l'active visible
-        const row = link.closest<HTMLElement>('.topbar__links');
-        if (row && row.scrollWidth > row.clientWidth) {
-          row.scrollTo({ left: link.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' });
-        }
-      }
-      link.setAttribute('aria-current', String(isActive));
-    }
-    // de retour en haut de page, la ligne des sections revient à son début
-    if (!active) {
-      for (const row of document.querySelectorAll<HTMLElement>('.topbar__links')) {
-        if (row.scrollLeft > 0) row.scrollTo({ left: 0, behavior: 'smooth' });
-      }
+      link.setAttribute('aria-current', String(id === active));
     }
   };
   const spy = new IntersectionObserver(

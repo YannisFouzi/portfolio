@@ -27,7 +27,7 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
             shot.kind === 'phone'
               ? '(min-width: 52rem) 14rem, 42vw'
               : layout === 'mixed'
-                ? '(min-width: 52rem) 36rem, 80vw'
+                ? '(min-width: 52rem) 40rem, 92vw'
                 : '(min-width: 52rem) 40rem, 92vw'
           }
         />
@@ -76,10 +76,47 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
     scroll-margin-top: 0.75rem;
   }
 
+  /* sur téléphone : titre et description, puis les images, puis le détail */
+  .case__body {
+    display: contents;
+  }
+
+  .case__lead {
+    order: 1;
+  }
+
+  .case__media {
+    order: 2;
+  }
+
+  .case__detail {
+    order: 3;
+  }
+
   @media (min-width: 52rem) {
     .case {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: start;
+    }
+
+    .case--mixed {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    }
+
+    .case__body {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      order: 1;
+    }
+
+    .case__media {
+      order: 0;
+    }
+
+    /* carte inversée : les images passent à droite et gardent la colonne la plus large */
+    .case--flip {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     }
 
     .case--flip .case__media {
@@ -98,40 +135,49 @@ const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wid
     justify-content: center;
   }
 
-  /* une capture large, et le téléphone posé devant son bord droit */
-  .case__media--mixed {
-    grid-template-columns: minmax(0, 1fr) 29%;
-    gap: 0;
-    align-items: center;
-  }
-
-  .case__media--mixed :global(.case__shot--wide) {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    margin-right: 13%;
-  }
-
+  /* sur téléphone : la capture large en pleine largeur, le téléphone dessous */
   .case__media--mixed :global(.case__shot--phone) {
-    z-index: 1;
-    grid-column: 2;
-    grid-row: 1;
+    width: 58%;
+    justify-self: center;
   }
 
-  .case__media--mixed :global(.case__shot--phone .frame) {
-    box-shadow: -0.4rem 0.4rem 0 rgb(11 11 12 / 0.35);
-  }
+  /* à partir de la tablette : le téléphone posé devant le bord droit de la capture large */
+  @media (min-width: 40rem) {
+    .case__media--mixed {
+      grid-template-columns: minmax(0, 1fr) 28%;
+      gap: 0;
+      align-items: center;
+    }
 
-  /* la loupe de la capture large passe à gauche, hors du téléphone */
-  .case__media--mixed :global(.case__shot--wide .shot__zoom) {
-    right: auto;
-    left: 0.5rem;
+    .case__media--mixed :global(.case__shot--wide) {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-right: 11%;
+    }
+
+    .case__media--mixed :global(.case__shot--phone) {
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 1;
+      width: auto;
+      justify-self: stretch;
+    }
+
+    .case__media--mixed :global(.case__shot--phone .frame) {
+      box-shadow: -0.4rem 0.4rem 0 rgb(11 11 12 / 0.35);
+    }
+
+    /* la loupe de la capture large passe à gauche, hors du téléphone */
+    .case__media--mixed :global(.case__shot--wide .shot__zoom) {
+      right: auto;
+      left: 0.5rem;
+    }
   }
 
   .case :global(.case__shot--phone .frame) {
     border-radius: 1.25rem;
   }
 
-  .case__body,
   .case__lead,
   .case__detail {
     display: grid;

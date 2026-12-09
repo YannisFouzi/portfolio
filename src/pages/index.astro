@@ -46,14 +46,14 @@ const name = site.name.split(' ').map((word) => [...word].map((letter) => ({ let
           <span class="switch__title">Numérique</span>
           <span class="switch__sub">Créateur de solutions numériques</span>
         </span>
-        <span class="switch__state" aria-hidden="true"><Icon name="check" /><Icon name="arrow" /></span>
+        <span class="switch__state" aria-hidden="true"><Icon name="check" /></span>
       </button>
       <button class="switch__btn switch__btn--red" type="button" data-facet-set="evenementiel" aria-pressed="false">
         <span class="switch__text">
           <span class="switch__title">Événementiel</span>
           <span class="switch__sub">Organisateur d'événements</span>
         </span>
-        <span class="switch__state" aria-hidden="true"><Icon name="check" /><Icon name="arrow" /></span>
+        <span class="switch__state" aria-hidden="true"><Icon name="check" /></span>
       </button>
     </div>
   </div>
@@ -81,8 +81,11 @@ const name = site.name.split(' ').map((word) => [...word].map((letter) => ({ let
     padding-top: clamp(1.25rem, 4vw, 2.5rem);
   }
 
+  /* le nom occupe la largeur de la page, comme la barre de navigation et les panneaux */
   .hero__name {
-    font-size: clamp(4.2rem, 21vw, 6.5rem);
+    justify-self: center;
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 4), 9rem);
+    text-align: center;
     /* place pour l'extrusion sous les lettres */
     padding-bottom: 1rem;
   }
@@ -107,7 +110,7 @@ const name = site.name.split(' ').map((word) => [...word].map((letter) => ({ let
 
   @media (min-width: 44rem) {
     .hero__name {
-      font-size: clamp(5rem, 12.5vw, 9rem);
+      font-size: min(12.6vw, 10.2rem);
     }
 
     .hero__word {
@@ -200,33 +203,28 @@ const name = site.name.split(' ').map((word) => [...word].map((letter) => ({ let
     line-height: 1.25;
   }
 
-  /* pastille d'état : une flèche tant que le bouton n'est pas choisi, une coche ensuite */
+  /* pastille d'état, comme une case à cocher : vide tant que le bouton n'est pas choisi */
   .switch__state {
     display: grid;
     flex: none;
     place-items: center;
-    width: clamp(2.5rem, 6vw, 3.25rem);
+    width: clamp(2.25rem, 5.5vw, 3rem);
     aspect-ratio: 1;
-    background: var(--side);
-    border: 0.1875rem solid var(--ink);
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
     border-radius: 50%;
   }
 
   .switch__state :global(svg) {
-    width: 55%;
-    height: 55%;
-    stroke: var(--paper);
-    stroke-width: 3;
-  }
-
-  .switch__state :global(svg:first-child),
-  .switch__btn[aria-pressed='true'] .switch__state :global(svg:last-child) {
     display: none;
+    width: 62%;
+    height: 62%;
+    stroke: var(--side);
+    stroke-width: 3.5;
   }
 
-  .switch__btn[aria-pressed='true'] .switch__state :global(svg:first-child) {
+  .switch__btn[aria-pressed='true'] .switch__state :global(svg) {
     display: block;
-    stroke: var(--side);
   }
 
   .switch__btn:hover {

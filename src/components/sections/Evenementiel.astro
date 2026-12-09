@@ -117,7 +117,7 @@ const outils = [
           J'anime des soirées de plusieurs heures avec Hop Hop Hop, le jeu multijoueur que j'ai conçu : les téléphones
           servent de manettes, la télé d'écran commun, et je tiens le micro.
         </p>
-        <Shot src={hopHopHop.shots.roue} alt="La roue des thèmes de Hop Hop Hop, prête à être lancée" widths={[480, 800, 1312]} sizes="(min-width: 52rem) 34rem, 92vw" />
+        <Shot src={hopHopHop.shots.roue} alt="La roue des thèmes de Hop Hop Hop sur la télé, pendant qu'une joueuse la fait tourner" widths={[480, 800, 1200, 1920]} sizes="(min-width: 52rem) 34rem, 92vw" />
         <p><a class="more" href="#hop-hop-hop">Voir Hop Hop Hop <Icon name="arrow" /></a></p>
       </article>
     </div>
@@ -239,7 +239,7 @@ const outils = [
       <div class="redaction">
         <Shot class="redaction__articles" src={redaction} alt="Ma page d'auteur sur Hands Up Electro, avec la liste de mes articles et interviews" widths={[480, 800, 1200, 1600]} sizes="(min-width: 52rem) 40rem, 92vw" />
         <div class="redaction__agenda">
-          <Shot class="redaction__mockup" src={agenda} alt="Maquette de l'agenda Hands Up Electro affiché sur ordinateur et sur téléphone" widths={[360, 540, 720, 1080]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <Shot class="redaction__mockup" src={agenda} alt="Maquette de l'agenda Hands Up Electro affiché sur ordinateur et sur téléphone" widths={[360, 540, 720, 1080]} sizes="(min-width: 52rem) 28rem, 92vw" />
           <div>
             <h3>L'agenda des sorties</h3>
             <p>
@@ -577,8 +577,7 @@ const outils = [
   }
 
   .redaction :global(.redaction__mockup) {
-    justify-self: start;
-    width: min(100%, 22rem);
+    width: 100%;
   }
 
   .redaction :global(.redaction__mockup img) {

@@ -132,7 +132,7 @@ const outils = [
           src={hopHopHop.shots.telephone}
           alt="Hop Hop Hop sur le téléphone d'un joueur : la question et ses réponses"
           widths={[195, 390]}
-          sizes="(min-width: 52rem) 13rem, 45vw"
+          sizes="(min-width: 40rem) 13rem, 55vw"
           eager
         />
       </div>
@@ -170,7 +170,7 @@ const outils = [
         </div>
         <div class="hop__more">
           <Shot src={hopHopHop.shots.salle} alt="La salle d'attente sur la télé : un mini-golf pour patienter et le QR code pour rejoindre la partie" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
-          <Shot src={hopHopHop.shots.roueMise} alt="La roue des thèmes : le thème tiré au sort et la mise à choisir" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <Shot src={hopHopHop.shots.roueMise} alt="La roue des thèmes sur la télé : le thème tiré au sort et la mise à choisir" widths={[480, 800, 1200, 1920]} sizes="(min-width: 52rem) 22rem, 92vw" />
         </div>
       </div>
     </article>
@@ -296,7 +296,7 @@ const outils = [
           smallProjects.map((project) => (
             <li>
               <a class="frame minis__thumb" href={project.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                <Picture src={project.image} formats={['avif']} fallbackFormat="webp" widths={[160, 320, 480, 640]} sizes="(min-width: 64rem) 20rem, (min-width: 36rem) 44vw, 7rem" alt="" loading="lazy" />
+                <Picture src={project.image} formats={['avif']} fallbackFormat="webp" widths={[160, 320, 480, 640]} sizes="(min-width: 64rem) 22rem, (min-width: 36rem) 44vw, 88vw" alt="" loading="lazy" />
               </a>
               <div class="minis__body">
                 <a class="minis__title" href={project.href} target="_blank" rel="noopener">{project.title}</a>
@@ -399,9 +399,24 @@ const outils = [
 
   .hop__stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.27fr);
     gap: 1rem;
-    align-items: end;
+  }
+
+  .hop__stage :global(.hop__phone) {
+    width: 58%;
+    justify-self: center;
+  }
+
+  @media (min-width: 40rem) {
+    .hop__stage {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.27fr);
+      align-items: end;
+    }
+
+    .hop__stage :global(.hop__phone) {
+      width: auto;
+      justify-self: stretch;
+    }
   }
 
   .hop__stage :global(.hop__phone .frame) {
@@ -428,14 +443,7 @@ const outils = [
 
   .hop__more {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-
-  @media (min-width: 52rem) {
-    .hop__more {
-      grid-template-columns: 1fr;
-    }
   }
 
   /* --- études de cas --- */
@@ -694,26 +702,17 @@ const outils = [
     margin: 0;
   }
 
-  /* Sur téléphone : vignette à gauche, texte à droite, pour garder la liste courte. */
-  .minis li {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: 0.9rem;
-    align-items: start;
+  .minis {
+    gap: 1.75rem 1.5rem;
+  }
+
+  .minis__body {
+    margin-top: 0.7rem;
   }
 
   @media (min-width: 36rem) {
     .minis {
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem 1.5rem;
-    }
-
-    .minis li {
-      display: block;
-    }
-
-    .minis__body {
-      margin-top: 0.7rem;
     }
   }
 
