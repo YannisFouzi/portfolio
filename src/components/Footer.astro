@@ -23,12 +23,12 @@ import Icon from './Icon.astro';
       </div>
       <ul class="footer__cv">
         <li>
-          <a class="more" href={site.cv.numerique} download data-track="cv-numerique">
+          <a class="more" href={site.cv.numerique} download>
             <Icon name="download" />CV numérique (PDF)
           </a>
         </li>
         <li>
-          <a class="more" href={site.cv.evenementiel} download data-track="cv-evenementiel">
+          <a class="more" href={site.cv.evenementiel} download>
             <Icon name="download" />CV événementiel (PDF)
           </a>
         </li>
@@ -47,7 +47,6 @@ import Icon from './Icon.astro';
       try {
         await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
         if (label) label.textContent = 'Adresse copiée';
-        window.dispatchEvent(new CustomEvent('track', { detail: { name: 'email_copie' } }));
       } catch {
         window.location.href = `mailto:${button.dataset.copyEmail}`;
       }

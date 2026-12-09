@@ -45,7 +45,6 @@ export function initFacets(): void {
       const facet = button.dataset.facetSet as Facet;
       setFacet(facet);
       history.replaceState(null, '', `#${facet}`);
-      window.dispatchEvent(new CustomEvent('track', { detail: { name: `facette_${facet}` } }));
       // depuis la barre ou le bas de page, on ramène le lecteur sur les deux boutons de choix
       const choice = document.getElementById('choix');
       if (choice && button.dataset.from === 'nav') scrollToElement(choice);

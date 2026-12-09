@@ -58,7 +58,7 @@ export interface CaseStudy {
 export const hopHopHop = {
   title: 'Hop Hop Hop',
   tag: 'Projet phare',
-  period: 'Depuis 2025 · en bêta',
+  period: 'En bêta depuis décembre 2024',
   pitch:
     "Un jeu de soirée multijoueur en ligne. Les invités scannent un QR code et jouent depuis leur téléphone, sans compte ni installation. La télé sert d'écran commun.",
   role: 'Conception du produit, architecture, pilotage du développement et mise en production.',
