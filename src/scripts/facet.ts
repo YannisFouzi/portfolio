@@ -110,6 +110,12 @@ export function initFacets(): void {
       }
       link.setAttribute('aria-current', String(isActive));
     }
+    // de retour en haut de page, la ligne des sections revient à son début
+    if (!active) {
+      for (const row of document.querySelectorAll<HTMLElement>('.topbar__links')) {
+        if (row.scrollLeft > 0) row.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+    }
   };
   const spy = new IntersectionObserver(
     (entries) => {
