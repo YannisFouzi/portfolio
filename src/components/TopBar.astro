@@ -113,6 +113,8 @@ const sections = {
     color: var(--ink);
     background: var(--yellow);
     box-shadow: inset 0 0 0 0.1875rem var(--ink);
+    /* Le reflet blanc en haut de la barre fait paraître le bouton trop bas. */
+    transform: translateY(-0.09375rem);
   }
 
   .topbar__menu svg {
