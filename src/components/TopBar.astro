@@ -27,13 +27,19 @@ const sections = {
       <button type="button" data-facet-set="numerique" data-from="nav" aria-pressed="true">Numérique</button>
       <button type="button" data-facet-set="evenementiel" data-from="nav" aria-pressed="false">Événementiel</button>
     </div>
-    <ul class="topbar__links" data-links="numerique">
-      {sections.numerique.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
-    </ul>
-    <ul class="topbar__links" data-links="evenementiel">
-      {sections.evenementiel.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
-    </ul>
-    <a class="topbar__contact" href="#contact" data-spy>Contact</a>
+    <button class="topbar__menu" type="button" aria-expanded="false" aria-controls="topbar-sections" data-menu>
+      Menu
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </button>
+    <div class="topbar__sections" id="topbar-sections">
+      <ul class="topbar__links" data-links="numerique">
+        {sections.numerique.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
+      </ul>
+      <ul class="topbar__links" data-links="evenementiel">
+        {sections.evenementiel.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
+      </ul>
+      <a class="topbar__contact" href="#contact" data-spy>Contact</a>
+    </div>
   </nav>
 </header>
 
@@ -50,15 +56,15 @@ const sections = {
   }
 
   .topbar__pill {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.2rem 0.35rem;
+    gap: 0.35rem;
     padding: 0.3rem;
     background: var(--red);
     border: var(--line) solid var(--ink);
-    border-radius: 1.6rem;
+    border-radius: 2.5rem;
     box-shadow: inset 0.1875rem 0.1875rem rgb(255 255 255 / 0.85), inset -0.1875rem -0.1875rem var(--ink),
       var(--shadow);
     pointer-events: auto;
@@ -72,26 +78,12 @@ const sections = {
     border-radius: 2em;
   }
 
-  /* sur téléphone, les sections occupent une seconde ligne, réparties sur toute la largeur */
-  .topbar__links {
-    display: none;
-    order: 3;
-    flex-basis: 100%;
-    justify-content: space-between;
-    margin: 0;
-  }
-
-  :global(html:not([data-facet='evenementiel'])) .topbar__links[data-links='numerique'],
-  :global(html[data-facet='evenementiel']) .topbar__links[data-links='evenementiel'] {
-    display: flex;
-  }
-
   .topbar a,
   .topbar button {
     display: block;
-    padding: 0.5em 0.65em;
+    padding: 0.55em 0.7em;
     color: var(--paper);
-    font-size: clamp(0.7rem, 3.3vw, 1rem);
+    font-size: clamp(0.72rem, 3.4vw, 1rem);
     font-weight: 800;
     line-height: 1.1;
     text-decoration: none;
@@ -104,59 +96,142 @@ const sections = {
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .topbar a {
-    -webkit-text-stroke: 0.22rem var(--ink);
-    paint-order: stroke fill;
-  }
-
-  .topbar__links a {
-    padding: 0.45em 0.3em;
-    font-size: clamp(0.58rem, 2.95vw, 0.95rem);
-    -webkit-text-stroke-width: 0.18rem;
-  }
-
-  .topbar a:hover {
-    background: var(--red-dark);
-  }
-
-  .topbar a[aria-current='true'] {
-    color: var(--ink);
-    -webkit-text-stroke: 0;
-    background: var(--yellow);
-    box-shadow: inset 0 0 0 0.1875rem var(--ink);
-  }
-
-  .topbar button:hover {
+  .topbar__switch button:hover {
     background: #3a3a40;
   }
 
-  .topbar button[aria-pressed='true'] {
+  .topbar__switch button[aria-pressed='true'] {
     color: var(--ink);
     background: var(--paper);
   }
 
-  @media (min-width: 62rem) {
-    .topbar__pill {
-      flex-wrap: nowrap;
-      border-radius: 2.5rem;
+  /* --- téléphone : un bouton « Menu » déroule les sections --- */
+  .topbar .topbar__menu {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    color: var(--ink);
+    background: var(--yellow);
+    box-shadow: inset 0 0 0 0.1875rem var(--ink);
+  }
+
+  .topbar__menu svg {
+    width: 1em;
+    height: 1em;
+    stroke: currentColor;
+    transition: transform 0.15s ease;
+  }
+
+  .topbar__menu[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .topbar__sections {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: none;
+    min-width: min(16rem, 100%);
+    padding: 0.4rem;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+    border-radius: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .topbar__pill[data-open] .topbar__sections {
+    display: block;
+  }
+
+  .topbar__links {
+    display: none;
+    margin: 0;
+  }
+
+  :global(html:not([data-facet='evenementiel'])) .topbar__links[data-links='numerique'],
+  :global(html[data-facet='evenementiel']) .topbar__links[data-links='evenementiel'] {
+    display: block;
+  }
+
+  .topbar__sections a {
+    padding: 0.75em 0.9em;
+    color: var(--ink);
+    font-size: 1.05rem;
+    border-radius: 0.8rem;
+  }
+
+  .topbar__sections a:hover {
+    background: var(--peach);
+  }
+
+  .topbar__sections a[aria-current='true'] {
+    background: var(--yellow);
+    box-shadow: inset 0 0 0 0.1875rem var(--ink);
+  }
+
+  .topbar__sections .topbar__contact {
+    margin-top: 0.3rem;
+    color: var(--paper);
+    text-align: center;
+    background: var(--ink);
+  }
+
+  .topbar__sections .topbar__contact:hover,
+  .topbar__sections .topbar__contact[aria-current='true'] {
+    color: var(--ink);
+    background: var(--yellow);
+  }
+
+  /* --- grand écran : tout tient dans la barre --- */
+  @media (min-width: 68rem) {
+    .topbar .topbar__menu {
+      display: none;
+    }
+
+    .topbar__sections {
+      position: static;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     .topbar__links {
-      order: 0;
       flex: 1;
       justify-content: center;
       gap: 0.25rem;
     }
 
-    .topbar a,
-    .topbar button {
-      padding: 0.5em 0.8em;
+    :global(html:not([data-facet='evenementiel'])) .topbar__links[data-links='numerique'],
+    :global(html[data-facet='evenementiel']) .topbar__links[data-links='evenementiel'] {
+      display: flex;
     }
 
-    .topbar__links a {
+    .topbar__sections a,
+    .topbar__sections .topbar__contact {
+      margin: 0;
       padding: 0.5em 0.9em;
+      color: var(--paper);
       font-size: 1rem;
-      -webkit-text-stroke-width: 0.22rem;
+      background: none;
+      border-radius: 2em;
+      -webkit-text-stroke: 0.22rem var(--ink);
+      paint-order: stroke fill;
+    }
+
+    .topbar__sections a:hover {
+      color: var(--paper);
+      background: var(--red-dark);
+    }
+
+    .topbar__sections a[aria-current='true'] {
+      color: var(--ink);
+      -webkit-text-stroke: 0;
+      background: var(--yellow);
     }
   }
 </style>

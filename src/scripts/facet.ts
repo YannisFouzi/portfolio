@@ -98,6 +98,24 @@ export function initFacets(): void {
   window.addEventListener('popstate', () => syncWithHash(true, true));
 
   // section en cours de lecture dans la barre de navigation
+  // menu des sections sur téléphone
+  const pill = document.querySelector<HTMLElement>('.topbar__pill');
+  const menu = document.querySelector<HTMLButtonElement>('[data-menu]');
+  const setMenu = (open: boolean) => {
+    if (!pill || !menu) return;
+    pill.toggleAttribute('data-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu?.addEventListener('click', () => setMenu(!pill?.hasAttribute('data-open')));
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    // un clic sur un lien, sur la bascule ou hors de la barre referme le menu
+    if (!target?.closest('[data-menu]')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-spy]')];
   const byId = new Map(links.map((link) => [link.hash.slice(1), link]));
   const visible = new Set<string>();
