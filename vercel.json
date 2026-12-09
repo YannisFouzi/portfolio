@@ -68,11 +68,11 @@
   "rewrites": [
     {
       "source": "/wrapped",
-      "destination": "https://gameroom.fouzi-dev.fr/wrapped"
+      "destination": "https://gameroom-three.vercel.app/wrapped"
     },
     {
       "source": "/wrapped/:path*",
-      "destination": "https://gameroom.fouzi-dev.fr/wrapped/:path*"
+      "destination": "https://gameroom-three.vercel.app/wrapped/:path*"
     },
     {
       "source": "/_next/:path*",
