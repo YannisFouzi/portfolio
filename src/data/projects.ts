@@ -256,7 +256,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'NX Creative',
     year: '2022',
-    text: "Page d'accueil de l'agence marketing où je suis chef de projet IT.",
+    text: "Page d'accueil de l'agence marketing où j'étais chef de projet IT en alternance.",
     stack: 'React',
     href: 'https://nx.fouzi-dev.fr/',
     image: nx,
