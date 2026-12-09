@@ -1,0 +1,114 @@
+---
+/**
+ * Vidéo d'ambiance en boucle, sans son.
+ * - Rien n'est téléchargé tant qu'elle n'approche pas de l'écran (preload="none" + image d'attente).
+ * - Elle joue seulement quand elle est visible, et se met en pause dès qu'elle sort de l'écran :
+ *   une seule ou deux vidéos décodent en même temps, ce qui évite les blocages sur téléphone.
+ * - Si le navigateur refuse la lecture automatique (mode économie d'énergie, par exemple),
+ *   un bouton « Lire » apparaît.
+ */
+interface Props {
+  name: string;
+  width: number;
+  height: number;
+  label: string;
+}
+const { name, width, height, label } = Astro.props;
+---
+
+<div class="lazy-video frame" data-lazy-video>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={`/videos/${name}.jpg`}
+    width={width}
+    height={height}
+    aria-label={label}
+    disablepictureinpicture
+  >
+    <source src={`/videos/${name}.mp4`} type="video/mp4" />
+  </video>
+  <button class="lazy-video__play" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+    <span class="sr-only">Lire la vidéo : {label}</span>
+  </button>
+</div>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  const manualOnly = reduceMotion || saveData;
+
+  const players = document.querySelectorAll<HTMLElement>('[data-lazy-video]');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target.querySelector('video');
+        const button = entry.target.querySelector<HTMLButtonElement>('button');
+        if (!video || !button) continue;
+        if (entry.isIntersecting) {
+          if (manualOnly) {
+            button.hidden = video.paused === false;
+            continue;
+          }
+          video.play().then(
+            () => (button.hidden = true),
+            () => (button.hidden = false),
+          );
+        } else {
+          video.pause();
+        }
+      }
+    },
+    { threshold: 0.35 },
+  );
+
+  for (const player of players) {
+    const video = player.querySelector('video');
+    const button = player.querySelector<HTMLButtonElement>('button');
+    if (!video || !button) continue;
+    button.addEventListener('click', () => {
+      video.play().then(() => (button.hidden = true));
+    });
+    observer.observe(player);
+  }
+</script>
+
+<style>
+  .lazy-video {
+    position: relative;
+  }
+
+  .lazy-video video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .lazy-video__play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    background: rgb(0 0 0 / 0.25);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .lazy-video__play[hidden] {
+    display: none;
+  }
+
+  .lazy-video__play svg {
+    width: 4rem;
+    height: 4rem;
+    padding: 0.9rem 0.8rem 0.9rem 1rem;
+    fill: var(--paper);
+    background: var(--red);
+    border: 0.1875rem solid var(--ink);
+    border-radius: 50%;
+  }
+</style>

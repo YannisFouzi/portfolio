@@ -1,0 +1,198 @@
+---
+import type { CaseStudy } from '../data/projects';
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+
+interface Props {
+  study: CaseStudy;
+  /** Inverse l'ordre image / texte sur grand écran. */
+  flip?: boolean;
+}
+const { study, flip = false } = Astro.props;
+const kinds = new Set(study.shots.map((shot) => shot.kind));
+const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wide';
+---
+
+<article class:list={['case', 'panel', `case--${layout}`, { 'case--flip': flip }]} id={study.id}>
+  <div class:list={['case__media', `case__media--${layout}`]}>
+    {
+      study.shots.map((shot) => (
+        <Shot
+          class={`case__shot--${shot.kind}`}
+          src={shot.src}
+          alt={shot.alt}
+          caption={shot.caption}
+          widths={shot.kind === 'phone' ? [240, 360, 540, 780] : [480, 800, 1200, 1600]}
+          sizes={
+            shot.kind === 'phone'
+              ? '(min-width: 52rem) 14rem, 42vw'
+              : layout === 'mixed'
+                ? '(min-width: 52rem) 40rem, 92vw'
+                : '(min-width: 52rem) 40rem, 92vw'
+          }
+        />
+      ))
+    }
+  </div>
+  <div class="case__body">
+    <div class="case__lead">
+    <p class="case-meta">
+      <span class="tag tag--accent">{study.tag}</span>
+      {study.hybrid && <span class="tag tag--red">Numérique × événementiel</span>}
+      <span>{study.period}</span>
+    </p>
+    <h3>{study.title}</h3>
+    <p class="case__pitch">{study.pitch}</p>
+    <p class="result"><strong>Résultat</strong>{study.result}</p>
+    </div>
+    <div class="case__detail">
+    <p class="case__role"><strong>Mon rôle :</strong> {study.role}</p>
+    <ul class="bullets">
+      {study.points.map((point) => <li>{point}</li>)}
+    </ul>
+    <ul class="chips" aria-label="Technologies">
+      {study.stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+    <p class="btn-row">
+      {
+        study.links.map((link, index) => (
+          <a class:list={['btn', 'btn--small', { 'btn--plain': index > 0 }]} href={link.href} target="_blank" rel="noopener">
+            {link.label}
+            <Icon name="external" />
+          </a>
+        ))
+      }
+    </p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .case {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    padding-top: calc(clamp(1.25rem, 3.5vw, 2.5rem) + 0.6rem);
+    box-shadow: inset 0 0.6rem 0 var(--accent), var(--shadow);
+    scroll-margin-top: 0.75rem;
+  }
+
+  /* sur téléphone : titre et description, puis les images, puis le détail */
+  .case__body {
+    display: contents;
+  }
+
+  .case__lead {
+    order: 1;
+  }
+
+  .case__media {
+    order: 2;
+  }
+
+  .case__detail {
+    order: 3;
+  }
+
+  @media (min-width: 52rem) {
+    .case {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .case--mixed {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    }
+
+    .case__body {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      order: 1;
+    }
+
+    .case__media {
+      order: 0;
+    }
+
+    /* carte inversée : les images passent à droite et gardent la colonne la plus large */
+    .case--flip {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+
+    .case--flip .case__media {
+      order: 2;
+    }
+  }
+
+  .case__media {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .case__media--phones {
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+    justify-content: center;
+  }
+
+  /* sur téléphone : la capture large en pleine largeur, le téléphone dessous */
+  .case__media--mixed :global(.case__shot--phone) {
+    width: 58%;
+    justify-self: center;
+  }
+
+  /* à partir de la tablette : le téléphone posé devant le bord droit de la capture large */
+  @media (min-width: 40rem) {
+    .case__media--mixed {
+      grid-template-columns: minmax(0, 1fr) 28%;
+      gap: 0;
+      align-items: center;
+    }
+
+    .case__media--mixed :global(.case__shot--wide) {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-right: 11%;
+    }
+
+    .case__media--mixed :global(.case__shot--phone) {
+      z-index: 1;
+      grid-column: 2;
+      grid-row: 1;
+      width: auto;
+      justify-self: stretch;
+    }
+
+    .case__media--mixed :global(.case__shot--phone .frame) {
+      box-shadow: -0.4rem 0.4rem 0 rgb(11 11 12 / 0.35);
+    }
+
+    /* la loupe de la capture large passe à gauche, hors du téléphone */
+    .case__media--mixed :global(.case__shot--wide .shot__zoom) {
+      right: auto;
+      left: 0.5rem;
+    }
+  }
+
+  .case :global(.case__shot--phone .frame) {
+    border-radius: 1.25rem;
+  }
+
+  .case__lead,
+  .case__detail {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .case__pitch {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .case__role {
+    font-size: 0.98rem;
+  }
+</style>

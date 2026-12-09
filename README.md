@@ -1,57 +1,52 @@
+# Portfolio de Yannis Fouzi
 
-# Mon Portfolio
+Site personnel : [fouzi-dev.fr](https://www.fouzi-dev.fr/). Une seule page et deux facettes,
+créateur de solutions numériques et organisateur d'événements, entre lesquelles une bascule
+en haut de page permet de choisir.
 
-**Deploy with Vercel**: [https://sabacc.fouzi-dev.fr/](https://sabacc.fouzi-dev.fr/)
+## Technique
 
-## Description
+- [Astro](https://astro.build/) et TypeScript, site statique hébergé sur Vercel.
+- Aucune bibliothèque d'interface : HTML, CSS et quelques scripts chargés à la demande.
+- La facette affichée suit l'adresse (`/#numerique`, `/#evenementiel`, ou l'ancre d'une section).
+- Images converties en AVIF et WebP à la construction, avec leurs dimensions réservées dans la page.
+- Vidéos lues seulement quand elles sont à l'écran ; lecteurs YouTube et SoundCloud chargés au clic.
+- Objet 3D (three.js) téléchargé à l'approche du bloc, rendu mis en pause hors écran.
 
-Mon portfolio avec mes principaux projets dev et toutes mes autres compétences
+## Commandes
 
-## Aperçu
+```bash
+npm install
+```
 
-![Capture d'écran du site](https://image.noelshack.com/fichiers/2024/36/3/1725451288-2024-09-04-14-01-06.png)
+```bash
+npm run dev
+```
 
-## Installation
+```bash
+npm run build
+```
 
-Pour exécuter ce projet localement, suivez ces étapes :
+`npm run build` vérifie les types puis génère le site dans `dist/`. `npm run preview` sert ce dossier en local.
 
-1. Clonez le dépôt :
-   ```bash
-   git clone https://github.com/YannisFouzi/portfolio.git
-   ```
+## Organisation
 
-2. Accédez au répertoire du projet :
-   ```bash
-   cd portfolio_yannis
-   ```
+| Dossier | Contenu |
+| --- | --- |
+| `src/pages/` | La page unique et la page 404 |
+| `src/components/sections/` | Le contenu de chaque facette : `Numerique.astro`, `Evenementiel.astro` |
+| `src/scripts/` | Bascule entre facettes et visionneuse d'images (`facet.ts`), mesure d'audience, objet 3D |
+| `src/data/` | Textes et liens des projets (`projects.ts`), coordonnées (`site.ts`) |
+| `src/components/` | Barre de navigation, pied de page, vidéo, lecteur externe, objet 3D, étude de cas, capture agrandissable |
+| `src/assets/` | Images sources, optimisées par Astro à la construction |
+| `public/` | Fichiers servis tels quels : vidéos, modèle 3D, CV, icônes |
+| `media-src/` | Vidéos d'origine, avant compression |
 
-3. Installez les dépendances :
-   ```bash
-   npm install
-   ```
+## Ajouter un projet
 
-4. Exécutez l'application en mode développement :
-   ```bash
-   npm start
-   ```
+Ajouter une entrée dans `src/data/projects.ts` et déposer ses captures dans `src/assets/projects/`.
 
-   Ouvrez [http://localhost:3000](http://localhost:3000) pour voir l'application dans votre navigateur.
+## Remplacer une vidéo
 
-## Déploiement
-
-Ce projet est déployé en continu sur [Vercel](https://vercel.com). Chaque commit poussé sur la branche `master` déclenche un nouveau déploiement.
-
-## Technologies Utilisées
-
-- **React** - Pour la construction de l'interface utilisateur.
-- **Vercel** - Pour le déploiement et l'hébergement.
-- **GitHub** - Pour la gestion du code source.
-
-
-## Auteur
-
-- **Yannis Fouzi** - [GitHub](https://github.com/YannisFouzi)
-
-## Licence
-
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+Déposer le fichier d'origine dans `media-src/`, puis lancer `npm run videos` (nécessite `ffmpeg`).
+Le script produit la version compressée et son image d'attente dans `public/videos/`.

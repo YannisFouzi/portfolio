@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page introuvable | Yannis Fouzi" description="Cette page n'existe pas ou a été déplacée." standalone>
+  <section class="wrap section lost">
+    <div class="panel">
+      <p class="tag">Erreur 404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p class="btn-row">
+        <a class="btn btn--blue" href="/#numerique">Numérique <Icon name="arrow" /></a>
+        <a class="btn btn--red" href="/#evenementiel">Événementiel <Icon name="arrow" /></a>
+        <a class="btn btn--plain" href="/">Accueil</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost .panel {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .lost h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+</style>

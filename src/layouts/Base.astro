@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/rubik/wght.css';
+import '@fontsource-variable/rubik/wght-italic.css';
+import '../styles/global.css';
+import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Page à ne pas référencer et sans navigation par sections (page d'erreur). */
+  standalone?: boolean;
+}
+const { title, description, standalone = false } = Astro.props;
+// les pages sont générées en fichiers .html mais servies sans extension
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(cleanPath, site.url).href;
+const ogImage = new URL('/og.jpg', site.url).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: 'Chef de projet IT',
+  sameAs: [site.linkedin, site.github],
+};
+// Avant le premier affichage : la facette demandée par l'adresse est choisie tout de suite,
+// pour ne pas montrer le numérique puis basculer.
+const prepaint = `(function(d){d.classList.add('js');if(/^#(evenementiel|experiences|scene|image|musique|redaction)$/.test(location.hash))d.dataset.facet='evenementiel'})(document.documentElement)`;
+---
+
+<!doctype html>
+<html lang="fr" data-facet="numerique">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {standalone ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <script is:inline set:html={prepaint} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffe95f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    {!standalone && <TopBar />}
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

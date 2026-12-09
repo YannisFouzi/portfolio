@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Numerique from '../components/sections/Numerique.astro';
+import Evenementiel from '../components/sections/Evenementiel.astro';
+import { site } from '../data/site';
+
+// le nom est découpé lettre par lettre pour l'animation d'entrée
+let index = 0;
+const name = site.name.split(' ').map((word) => [...word].map((letter) => ({ letter, i: index++ })));
+---
+
+<Base
+  title="Yannis Fouzi · Chef de projet IT et IA, créateur de solutions numériques"
+  description="Chef de projet IT et créateur de produits numériques. Applications web et mobiles, sites et automatisations, conçus et menés en production avec des agents IA. Et un second terrain : l'événementiel."
+>
+  <section class="hero wrap">
+    <h1 class="display hero__name" aria-label={site.name}>
+      {
+        name.map((word) => (
+          <span class="hero__word" aria-hidden="true">
+            {word.map(({ letter, i }) => (
+              <span class="hero__letter" style={`--i:${i}`}>
+                {letter}
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+    <p class="hero__lead">
+      Chef de projet IT et créateur de produits numériques : je les conçois et je les mène jusqu'en production. J'organise
+      aussi des événements, et mes projets les plus aboutis réunissent les deux.
+    </p>
+    <p class="btn-row">
+      <a class="btn btn--ink" href="#contact"><Icon name="mail" />Me contacter</a>
+      <a class="btn btn--plain" href={site.linkedin} target="_blank" rel="noopener">LinkedIn<Icon name="external" /></a>
+    </p>
+  </section>
+
+  <div class="wrap">
+    <div class="switch" id="choix" role="group" aria-labelledby="switch-label">
+      <p class="switch__label" id="switch-label">Que voulez-vous voir&nbsp;?</p>
+      <button class="switch__btn switch__btn--blue" type="button" data-facet-set="numerique" aria-pressed="true">
+        <span class="switch__text">
+          <span class="switch__title">Numérique</span>
+          <span class="switch__sub">Créateur de solutions numériques</span>
+        </span>
+        <span class="switch__state" aria-hidden="true"><Icon name="check" /></span>
+      </button>
+      <button class="switch__btn switch__btn--red" type="button" data-facet-set="evenementiel" aria-pressed="false">
+        <span class="switch__text">
+          <span class="switch__title">Événementiel</span>
+          <span class="switch__sub">Organisateur d'événements</span>
+        </span>
+        <span class="switch__state" aria-hidden="true"><Icon name="check" /></span>
+      </button>
+    </div>
+  </div>
+
+  <Numerique />
+  <Evenementiel />
+
+  <dialog class="lightbox" data-lightbox aria-label="Image agrandie">
+    <img alt="" />
+    <button class="lightbox__close" type="button" aria-label="Fermer">×</button>
+  </dialog>
+</Base>
+
+<script>
+  import { initFacets, initZoom } from '../scripts/facet';
+  initFacets();
+  initZoom();
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    justify-items: start;
+    padding-top: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* le nom occupe la largeur de la page, comme la barre de navigation et les panneaux */
+  .hero__name {
+    justify-self: center;
+    font-size: min(calc((100vw - 2 * var(--gutter)) / 4), 9rem);
+    text-align: center;
+    /* place pour l'extrusion sous les lettres */
+    padding-bottom: 1rem;
+  }
+
+  .hero__word {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero__letter {
+    display: inline-block;
+    animation: rise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--i) * 50ms + 150ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(5rem);
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .hero__name {
+      font-size: min(12.6vw, 10.2rem);
+    }
+
+    .hero__word {
+      display: inline-block;
+    }
+
+    .hero__word + .hero__word {
+      margin-left: 0.22em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__letter {
+      animation: none;
+    }
+  }
+
+  .hero__lead {
+    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* sur grand écran, le texte occupe la largeur et les boutons se rangent à droite */
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 2.5rem;
+    }
+
+    .hero__name {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* --- la bascule entre les deux facettes : deux gros boutons à enfoncer --- */
+  .switch {
+    display: grid;
+    gap: 0.9rem clamp(0.75rem, 2vw, 1.25rem);
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-bottom: 0.5rem;
+  }
+
+  .switch__label {
+    font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .switch__btn {
+    --side: var(--blue);
+    --side-dark: var(--blue-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(0.8rem, 2.2vw, 1.2rem) clamp(1rem, 2.5vw, 1.75rem);
+    color: var(--ink);
+    text-align: left;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+    border-radius: 1.5rem;
+    box-shadow: 0 0.5rem 0 var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+  }
+
+  .switch__btn--red {
+    --side: var(--red);
+    --side-dark: var(--red-dark);
+  }
+
+  .switch__text {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .switch__title {
+    color: var(--side);
+    font-size: clamp(1.5rem, 4.4vw, 2.25rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .switch__sub {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* pastille d'état, comme une case à cocher : vide tant que le bouton n'est pas choisi */
+  .switch__state {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: clamp(2.25rem, 5.5vw, 3rem);
+    aspect-ratio: 1;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .switch__state :global(svg) {
+    display: none;
+    width: 62%;
+    height: 62%;
+    stroke: var(--side);
+    stroke-width: 3.5;
+  }
+
+  .switch__btn[aria-pressed='true'] .switch__state :global(svg) {
+    display: block;
+  }
+
+  .switch__btn:hover {
+    background: var(--peach);
+    box-shadow: 0 0.3rem 0 var(--ink);
+    transform: translateY(0.2rem);
+  }
+
+  .switch__btn:active {
+    box-shadow: 0 0 0 var(--ink);
+    transform: translateY(0.5rem);
+  }
+
+  /* le bouton choisi reste enfoncé, dans sa couleur */
+  .switch__btn[aria-pressed='true'] {
+    color: var(--paper);
+    background-color: var(--side);
+    background-image: radial-gradient(rgb(0 0 0 / 0.13) 22%, transparent 0);
+    background-size: 12px 12px;
+    box-shadow: 0 0.15rem 0 var(--ink);
+    transform: translateY(0.35rem);
+  }
+
+  .switch__btn[aria-pressed='true'] .switch__title {
+    color: var(--paper);
+    -webkit-text-stroke: 0.3rem var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .switch__btn[aria-pressed='true'] .switch__state {
+    background: var(--paper);
+  }
+
+  @media (min-width: 36rem) {
+    .switch {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .switch__label {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
