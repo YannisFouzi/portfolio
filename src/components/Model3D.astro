@@ -1,0 +1,84 @@
+---
+/**
+ * Objet 3D manipulable (fichier .glb).
+ * three.js n'est téléchargé que lorsque le bloc approche de l'écran, et le rendu
+ * s'arrête dès qu'il n'est plus visible. Si WebGL n'est pas disponible, l'image reste affichée.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+}
+const { src, poster, label } = Astro.props;
+---
+
+<div class="model frame" data-model={src} role="img" aria-label={label}>
+  <img class="model__poster" src={poster} alt="" width="800" height="450" loading="lazy" decoding="async" />
+  <p class="model__hint" hidden>Glissez pour faire tourner</p>
+</div>
+
+<script>
+  const blocks = document.querySelectorAll<HTMLElement>('[data-model]');
+  if (blocks.length > 0) {
+    const loader = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          loader.unobserve(entry.target);
+          const block = entry.target as HTMLElement;
+          // en cas d'échec (réseau, WebGL), l'image d'attente reste affichée
+          import('../scripts/model-viewer')
+            .then(({ mountModel }) => mountModel(block, block.dataset.model ?? ''))
+            .catch(() => undefined);
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    for (const block of blocks) loader.observe(block);
+  }
+</script>
+
+<style>
+  .model {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #17171a;
+    touch-action: pan-y;
+  }
+
+  .model__poster,
+  .model :global(canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .model :global(canvas) {
+    cursor: grab;
+  }
+
+  .model :global(canvas:active) {
+    cursor: grabbing;
+  }
+
+  .model__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    padding: 0.3em 0.8em;
+    color: var(--paper);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgb(0 0 0 / 0.6);
+    border-radius: 2em;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .model__hint[hidden] {
+    display: none;
+  }
+</style>

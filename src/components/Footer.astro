@@ -1,0 +1,125 @@
+---
+import { site, type Facet } from '../data/site';
+import Icon from './Icon.astro';
+interface Props {
+  facet: Facet;
+}
+const { facet } = Astro.props;
+---
+
+<footer class="footer wrap" id="contact">
+  <div class="panel footer__panel">
+    <div>
+      <h2>Travaillons ensemble</h2>
+      <p class="footer__lead">
+        Je suis disponible pour un poste comme pour une mission. Le plus simple est de m'écrire.
+      </p>
+    </div>
+    <div class="footer__actions">
+      <a class="footer__mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="btn-row">
+        <button class="btn btn--ink" type="button" data-copy-email={site.email}>
+          <Icon name="copy" />
+          <span data-copy-label>Copier l'adresse</span>
+        </button>
+        <a class="btn btn--plain" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--plain" href={site.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="footer__cv">
+        <li>
+          <a class="more" href={site.cv.numerique} download data-track="cv-numerique">
+            <Icon name="download" />CV numérique (PDF)
+          </a>
+        </li>
+        <li>
+          <a class="more" href={site.cv.evenementiel} download data-track="cv-evenementiel">
+            <Icon name="download" />CV événementiel (PDF)
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer__legal">
+    © {new Date().getFullYear()} Yannis Fouzi.
+    {facet !== 'accueil' && <a href="/">Retour à l'accueil</a>}
+  </p>
+</footer>
+
+<script>
+  // Copie de l'adresse e-mail, avec retour visuel et annonce pour les lecteurs d'écran.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
+    const label = button.querySelector<HTMLElement>('[data-copy-label]');
+    const initial = label?.textContent ?? '';
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
+        if (label) label.textContent = 'Adresse copiée';
+        window.dispatchEvent(new CustomEvent('track', { detail: { name: 'email_copie' } }));
+      } catch {
+        window.location.href = `mailto:${button.dataset.copyEmail}`;
+      }
+      window.setTimeout(() => {
+        if (label) label.textContent = initial;
+      }, 1800);
+    });
+  }
+</script>
+
+<style>
+  .footer {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .footer__panel {
+    display: grid;
+    gap: 1.5rem 3rem;
+  }
+
+  @media (min-width: 52rem) {
+    .footer__panel {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+    }
+  }
+
+  .footer__lead {
+    max-width: 38ch;
+    margin-top: 0.75rem;
+  }
+
+  .footer__actions {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .footer__mail {
+    justify-self: start;
+    font-size: clamp(1.25rem, 4.6vw, 1.9rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--accent);
+  }
+
+  .footer__mail:hover {
+    background: var(--peach);
+  }
+
+  .footer__cv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+  }
+
+  .footer__legal {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .footer__legal a {
+    margin-left: 0.5rem;
+    font-weight: 700;
+  }
+</style>

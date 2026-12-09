@@ -1,0 +1,106 @@
+---
+import type { Facet } from '../data/site';
+interface Props {
+  facet: Facet;
+}
+const { facet } = Astro.props;
+---
+
+<header class="topbar">
+  <nav class="topbar__pill" aria-label="Navigation principale">
+    <a class="topbar__brand" href="/" aria-current={facet === 'accueil' ? 'page' : undefined}>
+      <span class="topbar__brand-full">Yannis Fouzi</span>
+      <span class="topbar__brand-short" aria-hidden="true">YF</span>
+    </a>
+    <ul class="topbar__tabs">
+      <li>
+        <a href="/numerique" data-tab="numerique" aria-current={facet === 'numerique' ? 'page' : undefined}>Numérique</a>
+      </li>
+      <li>
+        <a href="/evenementiel" data-tab="evenementiel" aria-current={facet === 'evenementiel' ? 'page' : undefined}>Événementiel</a>
+      </li>
+    </ul>
+    <a class="topbar__contact" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem var(--gutter);
+    pointer-events: none;
+  }
+
+  .topbar__pill {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0.3rem;
+    background: var(--red);
+    border: var(--line) solid var(--ink);
+    border-radius: 2.5rem;
+    box-shadow: inset 0.1875rem 0.1875rem rgb(255 255 255 / 0.85), inset -0.1875rem -0.1875rem var(--ink),
+      var(--shadow);
+    pointer-events: auto;
+  }
+
+  .topbar__tabs {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .topbar a {
+    display: block;
+    padding: 0.55em 0.85em;
+    color: var(--paper);
+    font-size: clamp(0.8rem, 2.9vw, 1.05rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.22rem var(--ink);
+    paint-order: stroke fill;
+    border-radius: 2em;
+    transition: background-color 0.15s ease;
+  }
+
+  .topbar a:hover {
+    background: var(--red-dark);
+  }
+
+  .topbar a[aria-current='page'] {
+    color: var(--ink);
+    -webkit-text-stroke: 0;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 0.1875rem var(--ink);
+  }
+
+  .topbar__brand-short {
+    display: none;
+  }
+
+  .topbar__contact {
+    margin-left: 0.25rem;
+  }
+
+  @media (max-width: 34rem) {
+    .topbar__brand-full {
+      display: none;
+    }
+
+    .topbar__brand-short {
+      display: inline;
+    }
+
+    .topbar a {
+      padding-inline: 0.6em;
+    }
+  }
+</style>

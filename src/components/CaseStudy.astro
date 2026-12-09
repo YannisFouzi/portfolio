@@ -1,0 +1,112 @@
+---
+import { Picture } from 'astro:assets';
+import type { CaseStudy } from '../data/projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  study: CaseStudy;
+  /** Inverse l'ordre image / texte sur grand écran. */
+  flip?: boolean;
+}
+const { study, flip = false } = Astro.props;
+const phones = study.shots.every((shot) => shot.kind === 'phone');
+---
+
+<article class:list={['case', 'panel', { 'case--flip': flip }]} id={study.id}>
+  <div class:list={['case__media', { 'case__media--phones': phones }]}>
+    {
+      study.shots.map((shot) => (
+        <figure class:list={['frame', `case__shot--${shot.kind}`]}>
+          <Picture
+            src={shot.src}
+            formats={['avif']} fallbackFormat="webp"
+            widths={shot.kind === 'phone' ? [240, 360, 540] : [480, 800, 1200, 1600]}
+            sizes={shot.kind === 'phone' ? '(min-width: 52rem) 14rem, 42vw' : '(min-width: 52rem) 36rem, 92vw'}
+            alt={shot.alt}
+            loading="lazy"
+          />
+        </figure>
+      ))
+    }
+  </div>
+  <div class="case__body">
+    <p class="case__meta">
+      <span class="tag tag--accent">{study.tag}</span>
+      <span>{study.period}</span>
+    </p>
+    <h3>{study.title}</h3>
+    <p class="case__pitch">{study.pitch}</p>
+    <ul class="bullets">
+      {study.points.map((point) => <li>{point}</li>)}
+    </ul>
+    <ul class="chips" aria-label="Technologies">
+      {study.stack.map((tech) => <li>{tech}</li>)}
+    </ul>
+    <p class="btn-row">
+      {
+        study.links.map((link, index) => (
+          <a class:list={['btn', 'btn--small', { 'btn--plain': index > 0 }]} href={link.href} target="_blank" rel="noopener">
+            {link.label}
+            <Icon name="external" />
+          </a>
+        ))
+      }
+    </p>
+  </div>
+</article>
+
+<style>
+  .case {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .case {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .case--flip .case__media {
+      order: 2;
+    }
+  }
+
+  .case__media {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .case__media--phones {
+    grid-template-columns: repeat(2, minmax(0, 14rem));
+    justify-content: center;
+  }
+
+  .case__shot--phone {
+    border-radius: 1.25rem;
+  }
+
+  .case__body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .case__pitch {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+</style>

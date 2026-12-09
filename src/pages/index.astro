@@ -1,0 +1,336 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import hopSalle from '../assets/projects/hophophop-tv-salle.png';
+import scene from '../assets/events/merci-lille/ml-02.jpg';
+
+const deliverables = [
+  { what: 'Une application web en temps réel', tools: ['TypeScript', 'Next.js', 'React', 'Cloudflare Workers'], proof: 'Hop Hop Hop', href: '/numerique#hop-hop-hop', side: 'blue' },
+  { what: 'Une application mobile', tools: ['React Native', 'Node.js', 'MongoDB', 'Firebase'], proof: 'Steam Actu', href: '/numerique#steam-actu', side: 'blue' },
+  { what: 'Un site que le client met à jour seul', tools: ['Next.js', 'Payload CMS', 'WordPress'], proof: 'Site de Nikita Broux', href: '/numerique#nikita-broux', side: 'blue' },
+  { what: 'Une automatisation', tools: ['API', 'Bots Telegram', 'Scripts Python et Node.js'], proof: 'ShotNotif', href: '/numerique#shotnotif', side: 'blue' },
+  { what: 'Un serveur et ses services', tools: ['TrueNAS', 'Docker', 'Nginx', 'Tailscale', 'GitHub Actions'], proof: 'Serveur maison', href: '/numerique#serveur', side: 'blue' },
+  { what: 'Des visuels projetés en direct', tools: ['Resolume'], proof: 'VJing', href: '/evenementiel#scene', side: 'red' },
+  { what: 'Un mix ou un morceau', tools: ['Rekordbox', 'FL Studio'], proof: 'Musique', href: '/evenementiel#musique', side: 'red' },
+  { what: 'Un montage vidéo et ses effets', tools: ['Premiere Pro', 'After Effects', 'OBS'], proof: 'Vidéo', href: '/evenementiel#image', side: 'red' },
+  { what: 'Un objet en 3D', tools: ['Blender'], proof: 'Logo 3D', href: '/evenementiel#image', side: 'red' },
+  { what: 'Une affiche, un visuel, une maquette', tools: ['Photoshop', 'Canva'], proof: 'Agenda Hands Up', href: '/evenementiel#redaction', side: 'red' },
+  { what: 'Un projet organisé et suivi', tools: ['Notion', 'Trello', 'GitHub'], proof: 'Merci Lille', href: '/evenementiel#experiences', side: 'red' },
+] as const;
+
+const parcours = [
+  { when: 'Été 2026', what: "Organisateur d'événements", where: 'Club Med, Alpes italiennes' },
+  { when: 'Depuis 2023', what: 'Co-fondateur', where: 'Merci Lille, association de soirées et concerts' },
+  { when: 'Depuis 2023', what: 'Projets web et mobiles', where: 'En freelance et en personnel' },
+  { when: '2021 – 2023', what: 'Chef de projet IT en alternance', where: 'NX Creative · Master développeur web, Ynov Paris' },
+  { when: '2019 – 2021', what: 'Développeur web en alternance', where: 'Agence Courrier · Licence intégrateur développeur web, IFOCOP Paris' },
+];
+---
+
+<Base
+  title="Yannis Fouzi · Créateur de solutions numériques et organisateur d'événements"
+  description="Portfolio de Yannis Fouzi : applications web et mobiles, automatisations et serveur auto-hébergé d'un côté, organisation d'événements, DJ et VJ de l'autre."
+  facet="accueil"
+>
+  <section class="hero wrap">
+    <h1 class="display hero__name">Yannis Fouzi</h1>
+    <p class="hero__lead">
+      Je crée des outils numériques et j'organise des événements. Les deux se rejoignent souvent : quand j'anime une
+      soirée jeux, c'est sur une plateforme que j'ai développée.
+    </p>
+    <p class="tag">Disponible pour un poste ou une mission</p>
+  </section>
+
+  <section class="wrap choose" aria-label="Deux facettes">
+    <a class="side side--blue" href="/numerique">
+      <span class="side__band">
+        <span class="side__title">Créateur de solutions numériques</span>
+      </span>
+      <span class="side__media">
+        <Picture
+          src={hopSalle}
+          formats={['avif']} fallbackFormat="webp"
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 52rem) 34rem, 92vw"
+          alt="Hop Hop Hop affiché sur une télé : la salle d'attente et son QR code"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </span>
+      <span class="side__text">
+        Applications web et mobiles, automatisations, sites pour des clients, serveur auto-hébergé. Je développe avec
+        des agents IA que je dirige et dont je relis le travail.
+      </span>
+      <span class="btn btn--blue">Voir les projets <Icon name="arrow" /></span>
+    </a>
+    <a class="side side--red" href="/evenementiel">
+      <span class="side__band">
+        <span class="side__title">Organisateur d'événements</span>
+      </span>
+      <span class="side__media">
+        <Picture
+          src={scene}
+          formats={['avif']} fallbackFormat="webp"
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 52rem) 34rem, 92vw"
+          alt="Une soirée Merci Lille : la salle pleine sous les tubes lumineux"
+          loading="eager"
+        />
+      </span>
+      <span class="side__text">
+        Soirées et concerts avec mon association Merci Lille, un été d'événements au Club Med dans les Alpes
+        italiennes, animation de jeux, DJ et VJ.
+      </span>
+      <span class="btn btn--red">Voir les événements <Icon name="arrow" /></span>
+    </a>
+  </section>
+
+  <section class="section wrap" id="ordinateur">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Donnez-moi un ordinateur</h2>
+        <p>Voici ce que j'en sors, avec quoi, et un exemple à ouvrir pour chaque ligne.</p>
+      </div>
+      <ul class="deliver">
+        {
+          deliverables.map((item) => (
+            <li class={`deliver__row deliver__row--${item.side}`}>
+              <h3 class="deliver__what">{item.what}</h3>
+              <ul class="chips">
+                {item.tools.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+              <a class="more deliver__proof" href={item.href}>
+                {item.proof}
+                <Icon name="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="deliver__ai">
+        <span class="tag tag--blue">Avec l'IA</span>
+        Je développe avec Claude Code, Codex et Antigravity. Je cadre le besoin, les agents écrivent, je relis et je
+        teste avant chaque mise en ligne. <a class="more" href="/numerique#methode">Ma méthode <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="parcours">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Parcours</h2>
+      </div>
+      <ol class="parcours">
+        {
+          parcours.map((step) => (
+            <li>
+              <span class="parcours__when">{step.when}</span>
+              <span class="parcours__what">{step.what}</span>
+              <span class="parcours__where">{step.where}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding-top: clamp(1.5rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .hero__name {
+    padding-bottom: 1rem;
+    font-size: clamp(3.4rem, 13.5vw, 8rem);
+  }
+
+  .hero__lead {
+    max-width: 44ch;
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .choose {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  @media (min-width: 52rem) {
+    .choose {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .side {
+    --accent: var(--blue);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    justify-items: start;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    text-decoration: none;
+    background: var(--paper);
+    border: var(--line) solid var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .side--red {
+    --accent: var(--red);
+  }
+
+  .side:hover,
+  .side:focus-visible {
+    transform: translate(-0.25rem, -0.25rem);
+    box-shadow: 0.75rem 0.75rem 0 rgb(132 81 61 / 0.45);
+  }
+
+  .side__band {
+    display: flex;
+    align-items: center;
+    justify-self: stretch;
+    min-height: clamp(6.5rem, 15vw, 10.5rem);
+    padding: 1rem clamp(1rem, 3vw, 1.75rem);
+    background-color: var(--accent);
+    background-image: radial-gradient(rgb(0 0 0 / 0.16) 22%, transparent 0);
+    background-size: 12px 12px;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .side__title {
+    color: var(--paper);
+    font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    -webkit-text-stroke: 0.32rem var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 0.18rem 0 var(--ink), 0 0.32rem 0 var(--ink);
+  }
+
+  .side__media {
+    justify-self: stretch;
+    margin-inline: clamp(1rem, 3vw, 1.75rem);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #1a1a1d;
+    border: 0.1875rem solid var(--ink);
+  }
+
+  .side__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .side__text {
+    padding-inline: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  .side .btn {
+    margin-inline: clamp(1rem, 3vw, 1.75rem);
+  }
+
+  /* --- ce que je livre --- */
+  .deliver {
+    margin: 0;
+    border-top: 0.1875rem solid var(--ink);
+  }
+
+  .deliver__row {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding: 0.9rem 0 0.9rem 1rem;
+    border-bottom: 0.125rem solid var(--ink);
+    border-left: 0.5rem solid var(--blue);
+  }
+
+  .deliver__row--red {
+    border-left-color: var(--red);
+  }
+
+  .deliver__what {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: none;
+  }
+
+  .deliver__proof {
+    justify-self: start;
+  }
+
+  .deliver__row--red .deliver__proof {
+    text-decoration-color: var(--red);
+  }
+
+  @media (min-width: 52rem) {
+    .deliver__row {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.7fr);
+      align-items: center;
+    }
+
+    .deliver__proof {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+
+  .deliver__ai {
+    max-width: 70ch;
+    margin-top: 1.75rem;
+  }
+
+  .deliver__ai .tag {
+    margin-right: 0.5rem;
+  }
+
+  /* --- parcours --- */
+  .parcours {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 0.1875rem solid var(--ink);
+  }
+
+  .parcours li {
+    display: grid;
+    gap: 0.1rem 1.5rem;
+    padding: 0.8rem 0;
+    border-bottom: 0.125rem solid var(--ink);
+  }
+
+  .parcours__when {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+
+  .parcours__what {
+    font-weight: 700;
+  }
+
+  .parcours__where {
+    color: var(--muted);
+  }
+
+  @media (min-width: 52rem) {
+    .parcours li {
+      grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.5fr);
+      align-items: baseline;
+    }
+  }
+</style>
