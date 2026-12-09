@@ -113,6 +113,8 @@ const sections = {
     color: var(--ink);
     background: var(--yellow);
     box-shadow: inset 0 0 0 0.1875rem var(--ink);
+    /* Le reflet blanc en haut de la barre fait paraître le bouton trop bas. */
+    transform: translateY(-0.09375rem);
   }
 
   .topbar__menu svg {
@@ -229,6 +231,17 @@ const sections = {
     }
 
     .topbar__sections a[aria-current='true'] {
+      color: var(--ink);
+      -webkit-text-stroke: 0;
+      background: var(--yellow);
+    }
+
+    .topbar__sections .topbar__contact:hover {
+      color: var(--paper);
+      background: var(--red-dark);
+    }
+
+    .topbar__sections .topbar__contact[aria-current='true'] {
       color: var(--ink);
       -webkit-text-stroke: 0;
       background: var(--yellow);
