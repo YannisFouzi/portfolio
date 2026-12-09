@@ -1,0 +1,636 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import Shot from '../Shot.astro';
+import LazyVideo from '../LazyVideo.astro';
+import Embed from '../Embed.astro';
+import Model3D from '../Model3D.astro';
+import { site } from '../../data/site';
+import { hopHopHop } from '../../data/projects';
+import studio from '../../assets/events/studio.jpg';
+import ytTournage1 from '../../assets/events/yt-tournage-1.jpg';
+import ytTournage2 from '../../assets/events/yt-tournage-2.jpg';
+import redaction from '../../assets/events/redaction-handsup.jpg';
+import agenda from '../../assets/events/agenda-notion.png';
+import ml01 from '../../assets/events/merci-lille/ml-01.jpg';
+import ml03 from '../../assets/events/merci-lille/ml-03.jpg';
+import ml05 from '../../assets/events/merci-lille/ml-05.jpg';
+import ml09 from '../../assets/events/merci-lille/ml-09.jpg';
+import ml11 from '../../assets/events/merci-lille/ml-11.jpg';
+import ml12 from '../../assets/events/merci-lille/ml-12.jpg';
+
+const photos = [
+  { src: ml01, alt: "Deux membres de l'association en t-shirt Merci Lille à la régie, face à la salle pleine" },
+  { src: ml12, alt: 'Un DJ aux platines devant les visuels projetés sur écran' },
+  { src: ml05, alt: 'Le public bras levés sous un faisceau turquoise' },
+  { src: ml11, alt: 'Trois artistes aux platines, vus depuis le public' },
+  { src: ml03, alt: 'La salle traversée par des faisceaux bleus' },
+  { src: ml09, alt: 'Un DJ de dos face à une salle éclairée en rouge' },
+];
+
+const croisements = [
+  { href: '#hop-hop-hop', title: 'Hop Hop Hop', text: 'Le jeu multijoueur avec lequel j\'anime mes soirées.' },
+  { href: '#pronos', title: 'Pronostics Club Med', text: 'Le jeu du village pour la demi-finale France–Espagne.' },
+  { href: '#shotnotif', title: 'ShotNotif', text: 'Une alerte Telegram à chaque billet vendu.' },
+  { href: '#site-merci-lille', title: 'Site de Merci Lille', text: "Le site de l'association et son espace d'administration." },
+];
+
+const outils = [
+  { label: 'Scène', items: ['Resolume', 'Rekordbox', 'OBS'] },
+  { label: 'Image et son', items: ['Premiere Pro', 'After Effects', 'Blender', 'Photoshop', 'Canva', 'FL Studio'] },
+  { label: 'Organisation', items: ['Notion', 'Trello'] },
+];
+---
+
+<div class="facet" data-panel="evenementiel">
+  <section class="wrap section section--first" id="evenementiel">
+    <div class="intro panel panel--red">
+      <p class="tag tag--paper">Association, Club Med, scène</p>
+      <p class="intro__lead">
+        Co-fondateur d'une association de soirées électroniques à Lille, une saison d'événements au Club Med, DJ et VJ.
+        Je tiens un planning, une équipe technique et une salle pleine.
+      </p>
+      <dl class="intro__facts">
+        <div><dt>Association</dt><dd>Merci Lille, co-fondateur depuis 2023</dd></div>
+        <div><dt>Saison</dt><dd>Club Med, Alpes italiennes, été 2026</dd></div>
+        <div><dt>Scène</dt><dd>DJ et VJ, sous le nom de Rapture</dd></div>
+      </dl>
+      <p class="btn-row">
+        <a class="btn btn--paper" href={site.cv.evenementiel} download data-track="cv-evenementiel"><Icon name="download" />Mon CV (PDF)</a>
+        <a class="btn btn--paper" href="#contact"><Icon name="mail" />Me contacter</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="experiences">
+    <h2 class="section-title"><span>Expériences</span></h2>
+
+    <article class="panel xp">
+      <div class="xp__body">
+        <p class="case-meta"><span class="tag tag--accent">Co-fondateur</span><span>Depuis 2023</span></p>
+        <h3>Merci Lille</h3>
+        <p class="xp__pitch">Une association qui organise des soirées et des concerts de musique électronique à Lille.</p>
+        <ul class="bullets">
+          <li>Organisation des soirées, de la préparation au démontage.</li>
+          <li>Communication : site, affiches, vidéos, identité visuelle.</li>
+          <li>Sur scène : DJ sets et visuels projetés en direct.</li>
+          <li>Outils internes : site, espace d'administration, alerte à chaque billet vendu.</li>
+        </ul>
+        <p class="btn-row">
+          <a class="btn btn--small" href="https://mercilille.com/" target="_blank" rel="noopener">mercilille.com<Icon name="external" /></a>
+        </p>
+      </div>
+      <ul class="photos">
+        {
+          photos.map((photo) => (
+            <li class="frame">
+              <Picture src={photo.src} formats={['avif']} fallbackFormat="webp" widths={[320, 420, 640, 840].filter((width) => width <= photo.src.width)} sizes="(min-width: 52rem) 21rem, 46vw" alt={photo.alt} loading="lazy" />
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <div class="xp-pair">
+      <article class="panel xp">
+        <p class="case-meta"><span class="tag tag--accent">Organisateur d'événements</span><span>Été 2026 · 2 mois</span></p>
+        <h3>Club Med, Alpes italiennes</h3>
+        <ul class="bullets">
+          <li>Mise en place des événements du village, du montage au déroulé de la soirée.</li>
+          <li>Accueil et coordination des groupes de musique.</li>
+          <li>DJ sets pendant les soirées.</li>
+          <li>Renfort au bar.</li>
+        </ul>
+        <p class="result">
+          <strong>À mon initiative</strong>
+          Un jeu de pronostics pour la demi-finale France–Espagne, mis en ligne la veille du match : 133 participants
+          depuis leur téléphone.
+        </p>
+        <p><a class="more" href="#pronos">Voir le projet <Icon name="arrow" /></a></p>
+      </article>
+
+      <article class="panel xp">
+        <p class="case-meta"><span class="tag tag--accent">Animateur</span><span>Jeux et quiz</span></p>
+        <h3>Soirées jeux</h3>
+        <p>
+          J'anime des soirées de plusieurs heures avec Hop Hop Hop, le jeu multijoueur que j'ai conçu : les téléphones
+          servent de manettes, la télé d'écran commun, et je tiens le micro.
+        </p>
+        <Shot src={hopHopHop.shots.buzzer} alt="Le jeu « Qui buzze le premier ? » de Hop Hop Hop affiché sur la télé" widths={[480, 960]} sizes="(min-width: 52rem) 30rem, 92vw" />
+        <p><a class="more" href="#hop-hop-hop">Voir Hop Hop Hop <Icon name="arrow" /></a></p>
+      </article>
+    </div>
+
+    <aside class="panel panel--blue croise">
+      <div>
+        <h3>Quand le numérique sert l'événement</h3>
+        <p>Quatre projets nés d'un besoin rencontré sur le terrain.</p>
+      </div>
+      <ul class="croise__list">
+        {
+          croisements.map((item) => (
+            <li>
+              <a href={item.href}>
+                <strong>{item.title}</strong>
+                <span>{item.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </section>
+
+  <section class="wrap section" id="scene">
+    <div class="panel panel--ink">
+      <div class="section-head">
+        <h2>Sur scène : VJ et DJ</h2>
+        <p>
+          Je prépare les visuels et je les mixe en direct sur Resolume, calés sur la musique. Je joue aussi comme DJ.
+        </p>
+      </div>
+      <div class="scene">
+        <div class="scene__wide">
+          <figure>
+            <LazyVideo name="vj-1" width={1280} height={720} label="Visuel projeté pendant une soirée : le logo Merci Lille dans un tunnel de lumière rouge" />
+            <figcaption>Ce que voit la salle</figcaption>
+          </figure>
+          <figure>
+            <LazyVideo name="vj-2" width={1280} height={720} label="L'interface de Resolume pendant un set, avec la banque de visuels et les calques" />
+            <figcaption>Ce que je pilote : Resolume, ses calques et sa banque de visuels</figcaption>
+          </figure>
+        </div>
+        <figure class="scene__tall">
+          <LazyVideo name="vj-story" width={720} height={1280} label="Mon poste de VJ pendant une soirée, filmé depuis la régie" />
+          <figcaption>Depuis la régie, pendant une soirée</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="image">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Vidéo, effets et 3D</h2>
+        <p>
+          Je produis les contenus visuels de l'association : montage sur Premiere Pro, animation sur After Effects,
+          modélisation sur Blender.
+        </p>
+      </div>
+      <div class="image-grid">
+        <figure class="image-grid__model">
+          <Model3D src="/models/merci-lille.glb" poster="/models/merci-lille.jpg" label="Logo de Merci Lille en 3D, modélisé sur Blender" />
+          <figcaption>Le logo de Merci Lille, modélisé sur Blender. Il se manipule à la souris ou au doigt.</figcaption>
+        </figure>
+        <figure>
+          <LazyVideo name="logo-animation" width={720} height={1280} label="Animation du logo Merci Lille" />
+          <figcaption>Animation du logo, After Effects</figcaption>
+        </figure>
+        <figure>
+          <LazyVideo name="timelapse" width={720} height={1280} label="Timelapse monté pour l'association" />
+          <figcaption>Timelapse, Premiere Pro</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub">Tournages</h3>
+      <p class="sub__text">
+        J'ai réalisé et monté trois sessions live filmées en extérieur, avec une équipe de deux à trois personnes.
+      </p>
+      <div class="tournages">
+        <Embed kind="youtube" id="Eh2lKlefjns" title="DJ set bass music en plein air" poster={ytTournage1} />
+        <Embed kind="youtube" id="-hhUaTf12rg" title="Rapture & Menhyr, live à la Butte des Châtaigniers" poster={ytTournage2} />
+      </div>
+      <p>
+        <a class="more" href="https://www.youtube.com/@rapture_fouzi/videos" target="_blank" rel="noopener">Ma chaîne YouTube <Icon name="external" /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="musique">
+    <div class="panel panel--cream musique">
+      <figure class="frame musique__photo">
+        <Picture src={studio} formats={['avif']} fallbackFormat="webp" widths={[320, 480, 720]} sizes="(min-width: 52rem) 20rem, 70vw" alt="Yannis en extérieur de nuit devant son installation : platines, clavier et ordinateur" loading="lazy" />
+      </figure>
+      <div class="musique__body">
+        <h2>Musique</h2>
+        <p>
+          Compositeur et DJ sous le nom de Rapture. Production sur FL Studio, sets sur Rekordbox. L'un de mes morceaux
+          a été diffusé sur la BBC.
+        </p>
+        <div class="musique__players">
+          <Embed kind="soundcloud" id="https://api.soundcloud.com/tracks/1227272914" title="Forgive You" />
+          <Embed kind="soundcloud" id="https://soundcloud.com/rapture_fouzi/synapson-supersonnerie-rapture" title="Synapson – Supersonnerie (Rapture)" />
+        </div>
+        <p>
+          <a class="more" href="https://soundcloud.com/rapture_fouzi/tracks" target="_blank" rel="noopener">Tous mes morceaux sur SoundCloud <Icon name="external" /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="redaction">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Rédaction</h2>
+        <p>
+          Rédacteur bénévole pour Hands Up Electro, média de musique électronique, depuis 2019 : près de 100 articles
+          et interviews d'artistes.
+        </p>
+      </div>
+      <div class="redaction">
+        <Shot class="redaction__articles" src={redaction} alt="Ma page d'auteur sur Hands Up Electro, avec la liste de mes articles et interviews" widths={[480, 800, 1200, 1600]} sizes="(min-width: 52rem) 40rem, 92vw" />
+        <div class="redaction__agenda">
+          <Shot class="redaction__mockup" src={agenda} alt="Maquette de l'agenda Hands Up Electro affiché sur ordinateur et sur téléphone" widths={[360, 540, 720, 1080]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <div>
+            <h3>L'agenda des sorties</h3>
+            <p>
+              J'ai conçu sur Notion l'agenda des sorties, des concerts et des festivals du média, ainsi que sa maquette
+              de présentation.
+            </p>
+            <p class="btn-row">
+              <a class="btn btn--small" href="https://handsupelectro.fr" target="_blank" rel="noopener">Hands Up Electro<Icon name="external" /></a>
+              <a class="btn btn--small btn--plain" href="https://www.notion.so/handsupelectrofr/23504f7036e547d6bc13904bebc783c8?v=a3103c266ad246b3a8c9d307c551be92" target="_blank" rel="noopener">L'agenda sur Notion<Icon name="external" /></a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="plus">
+        <p><strong>Théâtre</strong> Sept ans de pratique : écriture, mise en scène, jeu et improvisation.</p>
+        <dl class="outils">
+          {
+            outils.map((group) => (
+              <div>
+                <dt>{group.label}</dt>
+                <dd>
+                  <ul class="chips">
+                    {group.items.map((item) => <li>{item}</li>)}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* --- présentation --- */
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .intro__lead {
+    max-width: 58ch;
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .intro__facts {
+    display: grid;
+    gap: 0.75rem 2.5rem;
+    width: 100%;
+    padding-block: 1rem;
+    border-block: 0.15rem solid rgb(255 255 255 / 0.5);
+  }
+
+  @media (min-width: 48rem) {
+    .intro__facts {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+  }
+
+  .intro__facts dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .intro__facts dd {
+    font-weight: 600;
+  }
+
+  /* --- expériences --- */
+  .xp {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+    padding-top: calc(clamp(1.25rem, 3.5vw, 2.5rem) + 0.6rem);
+    box-shadow: inset 0 0.6rem 0 var(--red), var(--shadow);
+  }
+
+  .xp h3 {
+    font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+  }
+
+  .xp__pitch {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .xp__body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    justify-self: stretch;
+    margin: 0;
+  }
+
+  .photos :global(img) {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .photos .frame {
+    border-width: 0.1875rem;
+  }
+
+  @media (min-width: 52rem) {
+    .photos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .xp-pair {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2rem);
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  @media (min-width: 52rem) {
+    .xp-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* --- projets croisés --- */
+  .croise {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .croise h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .croise__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .croise__list a {
+    display: grid;
+    gap: 0.1rem;
+    height: 100%;
+    padding: 0.8rem 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    border: 0.1875rem solid var(--ink);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .croise__list a:hover,
+  .croise__list a:focus-visible {
+    background: var(--yellow);
+    transform: translate(-0.125rem, -0.125rem);
+  }
+
+  .croise__list strong {
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .croise__list span {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 40rem) {
+    .croise__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .croise {
+      grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+      align-items: center;
+    }
+  }
+
+  /* --- scène --- */
+  .scene,
+  .scene__wide {
+    display: grid;
+    gap: 1.25rem 1rem;
+  }
+
+  .scene figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  .scene__tall {
+    justify-self: center;
+    width: min(70vw, 18rem);
+  }
+
+  @media (min-width: 52rem) {
+    /* proportions choisies pour que les deux vidéos larges empilées aient la hauteur de la vidéo verticale */
+    .scene {
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .scene__tall {
+      width: 100%;
+    }
+  }
+
+  /* --- vidéo et 3D --- */
+  .image-grid {
+    display: grid;
+    gap: 1.25rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .image-grid__model {
+    grid-column: 1 / -1;
+  }
+
+  .image-grid figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 52rem) {
+    .image-grid {
+      grid-template-columns: minmax(0, 1fr) 13.5rem 13.5rem;
+      align-items: start;
+    }
+
+    .image-grid__model {
+      grid-column: 1;
+    }
+  }
+
+  .sub {
+    margin-top: 2.5rem;
+  }
+
+  .sub__text {
+    max-width: 62ch;
+    margin: 0.6rem 0 1.25rem;
+  }
+
+  .tournages {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (min-width: 44rem) {
+    .tournages {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* --- musique --- */
+  .musique {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .musique__photo {
+    justify-self: center;
+    width: min(70vw, 20rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .musique__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .musique__body {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+  }
+
+  .musique__body > p {
+    max-width: 58ch;
+  }
+
+  .musique__players {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 52rem) {
+    .musique {
+      grid-template-columns: 20rem minmax(0, 1fr);
+    }
+
+    .musique__photo {
+      width: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  /* --- rédaction --- */
+  .redaction {
+    display: grid;
+    gap: 1.5rem 2rem;
+  }
+
+  .redaction__agenda {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .redaction :global(.redaction__mockup) {
+    justify-self: start;
+    width: min(100%, 22rem);
+  }
+
+  .redaction :global(.redaction__mockup img) {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .redaction__agenda h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .redaction__agenda .btn-row {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 52rem) {
+    .redaction {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .plus {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 0.1875rem solid var(--ink);
+  }
+
+  .plus strong {
+    margin-right: 0.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .outils {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .outils div {
+    display: grid;
+    gap: 0.35rem 1rem;
+  }
+
+  .outils dt {
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .outils div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+</style>

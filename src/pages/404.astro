@@ -3,15 +3,15 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 ---
 
-<Base title="Page introuvable | Yannis Fouzi" description="Cette page n'existe pas ou a été déplacée." facet="accueil" noindex>
+<Base title="Page introuvable | Yannis Fouzi" description="Cette page n'existe pas ou a été déplacée." standalone>
   <section class="wrap section lost">
     <div class="panel">
       <p class="tag">Erreur 404</p>
       <h1>Cette page n'existe pas</h1>
       <p>L'adresse a peut-être changé avec la nouvelle version du site.</p>
       <p class="btn-row">
-        <a class="btn btn--blue" href="/numerique">Numérique <Icon name="arrow" /></a>
-        <a class="btn btn--red" href="/evenementiel">Événementiel <Icon name="arrow" /></a>
+        <a class="btn btn--blue" href="/#numerique">Numérique <Icon name="arrow" /></a>
+        <a class="btn btn--red" href="/#evenementiel">Événementiel <Icon name="arrow" /></a>
         <a class="btn btn--plain" href="/">Accueil</a>
       </p>
     </div>

@@ -1,0 +1,759 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import Shot from '../Shot.astro';
+import CaseStudyCard from '../CaseStudy.astro';
+import { site } from '../../data/site';
+import { hopHopHop, caseStudies, smallProjects } from '../../data/projects';
+import boitier from '../../assets/server/boitier.png';
+import dashboard from '../../assets/server/truenas-dashboard.png';
+
+const methode = [
+  {
+    title: 'Cadrage et spécification',
+    text: "Le besoin devient une spécification écrite, avec ses critères d'acceptation et ce qui reste hors périmètre.",
+  },
+  {
+    title: 'Règles et garde-fous',
+    text: "Les règles du projet et les décisions d'architecture vivent dans le dépôt. Les interdits, comme les secrets ou la production, sont bloqués par configuration.",
+  },
+  {
+    title: 'Lots courts, plan validé',
+    text: "Le travail est découpé en lots faciles à relire. Je valide le plan de chaque lot avant qu'il soit exécuté.",
+  },
+  {
+    title: 'Exécution isolée',
+    text: 'Claude Code, Codex et Antigravity travaillent en parallèle, chacun sur sa branche, et doivent prouver que les tests passent.',
+  },
+  {
+    title: 'Double revue',
+    text: "Un agent relecteur compare le résultat à la spécification, l'intégration continue bloque toute régression, et j'approuve chaque fusion.",
+  },
+  {
+    title: 'Production et suivi',
+    text: 'Chaque version passe par un environnement de prévisualisation. La mise en ligne reste réversible et les erreurs sont surveillées.',
+  },
+];
+
+const infra = [
+  {
+    title: 'Production',
+    text: "Les API de Merci Lille et de Steam Actu tournent dessus. Je les ai rapatriées d'un hébergeur cloud sans coupure de service.",
+  },
+  {
+    title: 'Sauvegardes',
+    text: "Disques en miroir, instantané ZFS chaque nuit conservé de 14 à 30 jours, contrôle d'intégrité hebdomadaire.",
+  },
+  {
+    title: 'Sécurité',
+    text: "Double authentification, pare-feu, conteneurs aux droits réduits, passerelle authentifiée devant l'administration.",
+  },
+  {
+    title: 'Automatisation',
+    text: 'Une quarantaine de scripts recréent les applications à partir de leur configuration, avec retour arrière. Claude Code et Codex administrent le serveur sous mon contrôle.',
+  },
+];
+
+const parcours = [
+  {
+    when: 'Depuis 2021',
+    what: 'Chef de projet IT',
+    where: 'NX Creative, agence marketing. En CDI depuis 2023, après deux ans en alternance.',
+  },
+  {
+    when: 'Depuis 2023',
+    what: 'Produits et missions en indépendant',
+    where: 'Hop Hop Hop, site de Nikita Broux, ShotNotif, outils de Merci Lille.',
+  },
+  { when: '2021 – 2023', what: 'Master développeur web', where: 'Ynov Paris' },
+  {
+    when: '2019 – 2021',
+    what: 'Développeur web en alternance',
+    where: 'Agence Courrier. Licence intégrateur développeur web, IFOCOP Paris.',
+  },
+];
+
+const outils = [
+  { label: 'Agents IA', items: ['Claude Code', 'Codex', 'Antigravity'] },
+  { label: 'Web et mobile', items: ['TypeScript', 'Next.js', 'React', 'React Native', 'Node.js'] },
+  { label: 'Données et cloud', items: ['Cloudflare Workers', 'Vercel', 'MongoDB', 'SQL', 'Firebase', 'Stripe'] },
+  { label: 'Sites et contenus', items: ['Payload CMS', 'WordPress', 'WooCommerce'] },
+  { label: 'Infrastructure', items: ['TrueNAS', 'Docker', 'Nginx', 'GitHub Actions', 'Tailscale'] },
+];
+---
+
+<div class="facet" data-panel="numerique">
+  <section class="wrap section section--first" id="numerique">
+    <div class="intro panel panel--blue">
+      <p class="tag tag--paper">Chef de projet IT &amp; IA</p>
+      <p class="intro__lead">
+        Je transforme un besoin en produit en service : application web ou mobile, site, automatisation. Je cadre, je
+        pilote la réalisation avec des agents IA de développement, et je réponds de ce qui part en production.
+      </p>
+      <dl class="intro__facts">
+        <div><dt>Poste actuel</dt><dd>Chef de projet IT chez NX Creative, depuis 2021</dd></div>
+        <div><dt>Formation</dt><dd>Master développeur web, Ynov Paris</dd></div>
+        <div><dt>Agents IA</dt><dd>Claude Code, Codex, Antigravity</dd></div>
+      </dl>
+      <p class="btn-row">
+        <a class="btn btn--paper" href={site.cv.numerique} download data-track="cv-numerique"><Icon name="download" />Mon CV (PDF)</a>
+        <a class="btn btn--paper" href="#contact"><Icon name="mail" />Me contacter</a>
+        <a class="btn btn--paper" href={site.github} target="_blank" rel="noopener">GitHub<Icon name="external" /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="projets">
+    <h2 class="section-title"><span>Projets</span></h2>
+
+    <article class="hop panel" id="hop-hop-hop">
+      <header class="hop__head">
+        <p class="case-meta case-meta--light">
+          <span class="tag tag--paper">{hopHopHop.tag}</span>
+          <span class="tag tag--red">Numérique × événementiel</span>
+          <span>{hopHopHop.period}</span>
+        </p>
+        <h3>{hopHopHop.title}</h3>
+        <p class="hop__pitch">{hopHopHop.pitch}</p>
+      </header>
+
+      <div class="hop__stage">
+        <Shot
+          class="hop__tv"
+          src={hopHopHop.shots.ascension}
+          alt="Hop Hop Hop sur la télé pendant une partie : la question, les réponses et l'échelle des points"
+          caption="Sur la télé : la question en cours et le classement"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 52rem) 44rem, 92vw"
+          eager
+        />
+        <Shot
+          class="hop__phone"
+          src={hopHopHop.shots.telephone}
+          alt="Hop Hop Hop sur le téléphone d'un joueur : la question et ses réponses"
+          caption="Sur le téléphone du joueur"
+          widths={[195, 389]}
+          sizes="(min-width: 52rem) 13rem, 45vw"
+          eager
+        />
+      </div>
+
+      <dl class="facts">
+        {
+          hopHopHop.facts.map((fact) => (
+            <div>
+              <dt>{fact.value}</dt>
+              <dd>{fact.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="hop__detail">
+        <div class="hop__text">
+          <p><strong>Mon rôle :</strong> {hopHopHop.role}</p>
+          <ul class="bullets">
+            {hopHopHop.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <ul class="chips" aria-label="Technologies">
+            {hopHopHop.stack.map((tech) => <li>{tech}</li>)}
+          </ul>
+          <p class="btn-row">
+            {
+              hopHopHop.links.map((link) => (
+                <a class="btn" href={link.href} target="_blank" rel="noopener">
+                  {link.label}
+                  <Icon name="external" />
+                </a>
+              ))
+            }
+          </p>
+        </div>
+        <div class="hop__more">
+          <Shot src={hopHopHop.shots.salle} alt="La salle d'attente sur la télé : un mini-golf pour patienter et le QR code pour rejoindre la partie" caption="La salle d'attente et son QR code" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 22rem, 92vw" />
+          <Shot src={hopHopHop.shots.buzzer} alt="Le jeu « Qui buzze le premier ? » sur la télé, avec le classement des joueurs" caption="Un des onze jeux" widths={[480, 960]} sizes="(min-width: 52rem) 22rem, 92vw" />
+        </div>
+      </div>
+    </article>
+
+    <div class="cases">
+      {caseStudies.map((study, index) => <CaseStudyCard study={study} flip={index % 2 === 1} />)}
+    </div>
+  </section>
+
+  <section class="wrap section" id="methode">
+    <div class="panel panel--blue">
+      <div class="section-head">
+        <h2>Ma méthode avec les agents IA</h2>
+        <p>
+          Les agents écrivent le code. Je décide de ce qui est construit et je réponds de ce qui est livré : chaque
+          changement passe par des tests automatisés, une intégration continue bloquante et ma validation.
+        </p>
+      </div>
+      <ol class="methode">
+        {
+          methode.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="methode__proof">
+        <strong>Sur Hop Hop Hop</strong>
+        201 décisions d'architecture consignées, 884 fichiers de tests, 342 scénarios rejoués dans un vrai navigateur.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="serveur">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Infrastructure auto-hébergée</h2>
+        <p>
+          Un serveur que j'ai assemblé et que j'exploite comme un petit hébergeur : des API en production, un cloud
+          privé, des sauvegardes automatiques.
+        </p>
+      </div>
+
+      <ol class="flux" aria-label="Du visiteur au stockage">
+        <li class="flux__step flux__step--yellow">
+          <h3>Accès</h3>
+          <p>HTTPS et reverse proxy pour le public, VPN Tailscale pour le privé</p>
+        </li>
+        <li class="flux__step flux__step--blue">
+          <h3>Applications</h3>
+          <p>25 applications, 74 conteneurs Docker : API, Nextcloud, médias, agents IA</p>
+        </li>
+        <li class="flux__step flux__step--ink">
+          <h3>Stockage</h3>
+          <p>12 To sous ZFS, deux disques de 10 To en miroir, instantanés chaque nuit</p>
+        </li>
+      </ol>
+
+      <Shot class="serveur__dash" src={dashboard} alt="Tableau de bord TrueNAS du serveur : processeur, mémoire, stockage et applications" caption="Le tableau de bord du serveur, sous TrueNAS" widths={[480, 800, 1200, 1723]} sizes="(min-width: 80rem) 72rem, 92vw" />
+
+      <div class="serveur">
+        <div class="serveur__media">
+          <Shot src={boitier} alt="Le serveur ouvert pendant le montage : carte mère, ventilateurs et baies de disques" caption="Le serveur pendant son montage" widths={[480, 800, 1200]} sizes="(min-width: 52rem) 32rem, 92vw" />
+        </div>
+        <ul class="serveur__list">
+          {
+            infra.map((item) => (
+              <li>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="parcours">
+    <div class="panel">
+      <div class="section-head">
+        <h2>Parcours</h2>
+      </div>
+      <ol class="parcours">
+        {
+          parcours.map((step) => (
+            <li>
+              <span class="parcours__when">{step.when}</span>
+              <span class="parcours__what">{step.what}</span>
+              <span class="parcours__where">{step.where}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <h3 class="outils-title">Outils</h3>
+      <dl class="outils">
+        {
+          outils.map((group) => (
+            <div>
+              <dt>{group.label}</dt>
+              <dd>
+                <ul class="chips">
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap section" id="autres">
+    <div class="panel panel--cream">
+      <div class="section-head">
+        <h2>Autres réalisations</h2>
+        <p>Des jeux, des outils et des sites, du plus récent au plus ancien.</p>
+      </div>
+      <ul class="minis">
+        {
+          smallProjects.map((project) => (
+            <li>
+              <a class="frame minis__thumb" href={project.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <Picture src={project.image} formats={['avif']} fallbackFormat="webp" widths={[160, 320, 480, 640]} sizes="(min-width: 64rem) 20rem, (min-width: 36rem) 44vw, 7rem" alt="" loading="lazy" />
+              </a>
+              <div class="minis__body">
+                <a class="minis__title" href={project.href} target="_blank" rel="noopener">{project.title}</a>
+                <p>{project.text}</p>
+                <p class="minis__meta">{project.year} · {project.stack}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</div>
+
+<style>
+  /* --- présentation --- */
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .intro__lead {
+    max-width: 58ch;
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .intro__facts {
+    display: grid;
+    gap: 0.75rem 2.5rem;
+    width: 100%;
+    padding-block: 1rem;
+    border-block: 0.15rem solid rgb(255 255 255 / 0.5);
+  }
+
+  @media (min-width: 48rem) {
+    .intro__facts {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+  }
+
+  .intro__facts dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .intro__facts dd {
+    font-weight: 600;
+  }
+
+  /* --- Hop Hop Hop --- */
+  .hop {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-top: 0;
+    scroll-margin-top: 0.75rem;
+  }
+
+  .hop__head {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+    margin-inline: calc(clamp(1.25rem, 3.5vw, 2.5rem) * -1);
+    padding: clamp(1.25rem, 3.5vw, 2.5rem);
+    color: var(--paper);
+    background-color: var(--blue);
+    background-image: radial-gradient(rgb(0 0 0 / 0.16) 22%, transparent 0);
+    background-size: 12px 12px;
+    border-bottom: var(--line) solid var(--ink);
+  }
+
+  .hop__head h3 {
+    font-size: clamp(2.6rem, 9vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    -webkit-text-stroke: 0.4rem var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 0.2rem 0 var(--ink), 0 0.4rem 0 var(--ink), 0 0.6rem 0 var(--ink);
+  }
+
+  .hop__pitch {
+    max-width: 58ch;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .hop__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.27fr);
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .hop__stage :global(.hop__phone .frame) {
+    border-radius: 1.25rem;
+  }
+
+  .hop__detail {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .hop__detail {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .hop__text {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .hop__more {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 52rem) {
+    .hop__more {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --- études de cas --- */
+  .cases {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  /* --- méthode --- */
+  .methode {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    counter-reset: etape;
+  }
+
+  @media (min-width: 40rem) {
+    .methode {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .methode {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .methode li {
+    counter-increment: etape;
+    padding: 1rem 1.1rem 1.15rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 0.1875rem solid var(--ink);
+    box-shadow: 0.3rem 0.3rem 0 var(--ink);
+  }
+
+  .methode h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .methode h3::before {
+    content: counter(etape);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.1rem;
+    font-weight: 900;
+    background: var(--yellow);
+    border: 0.15rem solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .methode p {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .methode__proof {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    color: var(--ink);
+    font-weight: 500;
+    background: var(--yellow);
+    border: 0.1875rem solid var(--ink);
+  }
+
+  .methode__proof strong {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* --- infrastructure --- */
+  .flux {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0 0 clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .flux__step {
+    position: relative;
+    padding: 1rem 1.1rem;
+    border: 0.1875rem solid var(--ink);
+    box-shadow: 0.3rem 0.3rem 0 var(--ink);
+  }
+
+  .flux__step h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .flux__step p {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .flux__step--yellow {
+    background: var(--yellow);
+  }
+
+  .flux__step--blue {
+    color: var(--paper);
+    background: var(--blue);
+  }
+
+  .flux__step--ink {
+    color: var(--paper);
+    background: #232327;
+  }
+
+  /* flèche entre deux étapes */
+  .flux__step + .flux__step::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -1.45rem;
+    width: 0;
+    height: 0;
+    border: 0.6rem solid transparent;
+    border-top-color: var(--ink);
+    border-bottom-width: 0;
+    transform: translateX(-50%);
+  }
+
+  @media (min-width: 48rem) {
+    .flux {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+
+    .flux__step + .flux__step::before {
+      left: -1.7rem;
+      top: 50%;
+      border: 0.6rem solid transparent;
+      border-left-color: var(--ink);
+      border-right-width: 0;
+      transform: translateY(-50%);
+    }
+  }
+
+  .serveur {
+    display: grid;
+    gap: 2rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .serveur {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  .serveur__media {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .serveur__list {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .serveur__list li {
+    padding-left: 0.9rem;
+    border-left: 0.375rem solid var(--blue);
+  }
+
+  .serveur__list h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .serveur__list p {
+    line-height: 1.5;
+  }
+
+  /* --- parcours --- */
+  .parcours {
+    display: grid;
+    margin: 0;
+    border-top: 0.1875rem solid var(--ink);
+  }
+
+  .parcours li {
+    display: grid;
+    gap: 0.15rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 0.1875rem solid var(--ink);
+  }
+
+  .parcours__when {
+    color: var(--blue);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .parcours__what {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .parcours__where {
+    color: var(--muted);
+  }
+
+  @media (min-width: 52rem) {
+    .parcours li {
+      grid-template-columns: 9rem minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: baseline;
+    }
+  }
+
+  .outils-title {
+    margin: 2rem 0 1rem;
+    font-size: 1.2rem;
+  }
+
+  .outils {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .outils div {
+    display: grid;
+    gap: 0.35rem 1rem;
+  }
+
+  .outils dt {
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .outils div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  /* --- autres réalisations --- */
+  .minis {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+    margin: 0;
+  }
+
+  /* Sur téléphone : vignette à gauche, texte à droite, pour garder la liste courte. */
+  .minis li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  @media (min-width: 36rem) {
+    .minis {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem 1.5rem;
+    }
+
+    .minis li {
+      display: block;
+    }
+
+    .minis__body {
+      margin-top: 0.7rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .minis {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .minis__thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-width: 0.1875rem;
+    transition: transform 0.15s ease;
+  }
+
+  .minis__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .minis li:hover .minis__thumb {
+    transform: translate(-0.125rem, -0.125rem);
+    box-shadow: 0.25rem 0.25rem 0 var(--ink);
+  }
+
+  .minis__title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .minis p {
+    margin-top: 0.25rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .minis .minis__meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

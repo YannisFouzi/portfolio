@@ -11,4 +11,4 @@ export const site = {
   },
 } as const;
 
-export type Facet = 'accueil' | 'numerique' | 'evenementiel';
+export type Facet = 'numerique' | 'evenementiel';

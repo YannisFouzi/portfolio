@@ -1,26 +1,39 @@
 ---
-import type { Facet } from '../data/site';
-interface Props {
-  facet: Facet;
-}
-const { facet } = Astro.props;
+/**
+ * Barre de navigation collante : la bascule entre les deux facettes, les sections de la
+ * facette affichée et le contact. Pas de menu déroulant : sur téléphone, les sections
+ * passent sur une seconde ligne.
+ */
+const sections = {
+  numerique: [
+    { href: '#projets', label: 'Projets' },
+    { href: '#methode', label: 'Méthode' },
+    { href: '#serveur', label: 'Serveur' },
+    { href: '#parcours', label: 'Parcours' },
+  ],
+  evenementiel: [
+    { href: '#experiences', label: 'Expériences' },
+    { href: '#scene', label: 'Scène' },
+    { href: '#image', label: 'Vidéo' },
+    { href: '#musique', label: 'Musique' },
+    { href: '#redaction', label: 'Rédaction' },
+  ],
+};
 ---
 
 <header class="topbar">
   <nav class="topbar__pill" aria-label="Navigation principale">
-    <a class="topbar__brand" href="/" aria-current={facet === 'accueil' ? 'page' : undefined}>
-      <span class="topbar__brand-full">Yannis Fouzi</span>
-      <span class="topbar__brand-short" aria-hidden="true">YF</span>
-    </a>
-    <ul class="topbar__tabs">
-      <li>
-        <a href="/numerique" data-tab="numerique" aria-current={facet === 'numerique' ? 'page' : undefined}>Numérique</a>
-      </li>
-      <li>
-        <a href="/evenementiel" data-tab="evenementiel" aria-current={facet === 'evenementiel' ? 'page' : undefined}>Événementiel</a>
-      </li>
+    <div class="topbar__switch" role="group" aria-label="Facette affichée">
+      <button type="button" data-facet-set="numerique" data-from="nav" aria-pressed="true">Numérique</button>
+      <button type="button" data-facet-set="evenementiel" data-from="nav" aria-pressed="false">Événementiel</button>
+    </div>
+    <ul class="topbar__links" data-links="numerique">
+      {sections.numerique.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
     </ul>
-    <a class="topbar__contact" href="#contact">Contact</a>
+    <ul class="topbar__links" data-links="evenementiel">
+      {sections.evenementiel.map((item) => <li><a href={item.href} data-spy>{item.label}</a></li>)}
+    </ul>
+    <a class="topbar__contact" href="#contact" data-spy>Contact</a>
   </nav>
 </header>
 
@@ -37,70 +50,115 @@ const { facet } = Astro.props;
 
   .topbar__pill {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem;
-    max-width: 100%;
+    justify-content: space-between;
+    gap: 0.2rem 0.35rem;
+    width: 100%;
+    max-width: 26rem;
     padding: 0.3rem;
     background: var(--red);
     border: var(--line) solid var(--ink);
-    border-radius: 2.5rem;
+    border-radius: 1.6rem;
     box-shadow: inset 0.1875rem 0.1875rem rgb(255 255 255 / 0.85), inset -0.1875rem -0.1875rem var(--ink),
       var(--shadow);
     pointer-events: auto;
   }
 
-  .topbar__tabs {
+  .topbar__switch {
     display: flex;
-    gap: 0.25rem;
-    margin: 0;
+    gap: 0.15rem;
+    padding: 0.15rem;
+    background: var(--ink);
+    border-radius: 2em;
   }
 
-  .topbar a {
+  /* seconde ligne sur téléphone, défilable si elle déborde */
+  .topbar__links {
+    display: none;
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0.1rem;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  :global(html:not([data-facet='evenementiel'])) .topbar__links[data-links='numerique'],
+  :global(html[data-facet='evenementiel']) .topbar__links[data-links='evenementiel'] {
+    display: flex;
+  }
+
+  .topbar__links a {
+    padding: 0.4em 0.55em;
+    font-size: clamp(0.72rem, 2.7vw, 0.9rem);
+  }
+
+  .topbar a,
+  .topbar button {
     display: block;
-    padding: 0.55em 0.85em;
+    padding: 0.5em 0.8em;
     color: var(--paper);
-    font-size: clamp(0.8rem, 2.9vw, 1.05rem);
+    font-size: clamp(0.8rem, 2.9vw, 1rem);
     font-weight: 800;
     line-height: 1.1;
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
+    background: none;
+    border: 0;
+    border-radius: 2em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .topbar a {
     -webkit-text-stroke: 0.22rem var(--ink);
     paint-order: stroke fill;
-    border-radius: 2em;
-    transition: background-color 0.15s ease;
   }
 
   .topbar a:hover {
     background: var(--red-dark);
   }
 
-  .topbar a[aria-current='page'] {
+  .topbar a[aria-current='true'] {
     color: var(--ink);
     -webkit-text-stroke: 0;
-    background: var(--paper);
+    background: var(--yellow);
     box-shadow: inset 0 0 0 0.1875rem var(--ink);
   }
 
-  .topbar__brand-short {
-    display: none;
+  .topbar button:hover {
+    background: #3a3a40;
   }
 
-  .topbar__contact {
-    margin-left: 0.25rem;
+  .topbar button[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--paper);
   }
 
-  @media (max-width: 34rem) {
-    .topbar__brand-full {
-      display: none;
+  @media (min-width: 62rem) {
+    .topbar__pill {
+      flex-wrap: nowrap;
+      width: auto;
+      max-width: 100%;
+      border-radius: 2.5rem;
     }
 
-    .topbar__brand-short {
-      display: inline;
+    .topbar__links {
+      order: 0;
+      flex-basis: auto;
+      overflow: visible;
     }
 
-    .topbar a {
-      padding-inline: 0.6em;
+    .topbar__links a {
+      padding: 0.5em 0.8em;
+      font-size: 1rem;
     }
   }
 </style>

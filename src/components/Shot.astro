@@ -1,0 +1,85 @@
+---
+/**
+ * Capture d'écran ou photo dans un cadre, agrandissable d'un clic.
+ * Le lien pointe vers une grande version de l'image : sans JavaScript il l'ouvre simplement,
+ * avec JavaScript elle s'affiche dans la visionneuse de la page.
+ */
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  caption?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, widths, sizes, caption, class: className, eager = false } = Astro.props;
+const large = await getImage({ src, format: 'webp', width: Math.min(src.width, 2000) });
+---
+
+<figure class:list={['shot', className]}>
+  <a class="shot__link frame" href={large.src} data-zoom data-zoom-alt={alt}>
+    <Picture
+      src={src}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={widths.filter((width) => width <= src.width)}
+      sizes={sizes}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+    />
+    <span class="shot__zoom" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20M10.5 8v5M8 10.5h5"></path></svg>
+    </span>
+  </a>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .shot {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .shot__link {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .shot__link:hover,
+  .shot__link:focus-visible {
+    transform: translate(-0.125rem, -0.125rem);
+    box-shadow: 0.3rem 0.3rem 0 var(--ink);
+  }
+
+  .shot__zoom {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--paper);
+    border: 0.15rem solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .shot__zoom svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke: var(--ink);
+  }
+
+  .shot figcaption {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+</style>

@@ -1,18 +1,18 @@
 import type { ImageMetadata } from 'astro';
 
-import hopAccueil from '../assets/projects/hophophop-accueil.png';
-import hopMobile from '../assets/projects/hophophop-mobile.png';
 import hopSalle from '../assets/projects/hophophop-tv-salle.png';
 import hopAscension from '../assets/projects/hophophop-tv-ascension.jpg';
 import hopPanel from '../assets/projects/hophophop-tv-panel.jpg';
+import hopBuzzer from '../assets/projects/hophophop-tv-buzzer.jpg';
+import hopTelephone from '../assets/projects/hophophop-tel-question.jpg';
 import nikitaAccueil from '../assets/projects/nikita-accueil.jpg';
 import nikitaRecette from '../assets/projects/nikita-recette.jpg';
 import pronoFr from '../assets/projects/prono-fr.png';
-import pronoIt from '../assets/projects/prono-it.png';
+import pronoAdmin from '../assets/projects/prono-admin.png';
 import shotnotif from '../assets/projects/shotnotif.png';
 import steam1 from '../assets/projects/steam-actu-1.png';
 import steam2 from '../assets/projects/steam-actu-2.png';
-import merciLille from '../assets/projects/merci-lille.png';
+import merciLille from '../assets/projects/merci-lille.jpg';
 import blindtest from '../assets/projects/blindtest.png';
 import devineLeJeu from '../assets/projects/devinelejeu.png';
 import pokelille from '../assets/projects/pokelille.png';
@@ -30,6 +30,7 @@ export interface Shot {
   alt: string;
   /** « phone » : capture verticale de téléphone ; « wide » : capture d'écran large. */
   kind: 'wide' | 'phone';
+  caption?: string;
 }
 
 export interface Link {
@@ -42,69 +43,85 @@ export interface CaseStudy {
   title: string;
   tag: string;
   period: string;
+  /** Le projet mêle numérique et événementiel. */
+  hybrid?: boolean;
   pitch: string;
+  role: string;
+  result: string;
   points: string[];
   stack: string[];
   links: Link[];
   shots: Shot[];
 }
 
-/** Le projet phare, présenté à part en haut de la page. */
+/** Le projet phare, présenté à part en tête des projets. */
 export const hopHopHop = {
   title: 'Hop Hop Hop',
   tag: 'Projet phare',
-  period: 'Depuis 2025, en bêta',
+  period: 'Depuis 2025 · en bêta',
   pitch:
-    "Un jeu de soirée multijoueur. Les invités scannent un QR code et jouent depuis le navigateur de leur téléphone, sans compte ni installation. Une télé peut servir d'écran commun, et l'un des joueurs peut prendre le rôle de présentateur.",
+    "Un jeu de soirée multijoueur en ligne. Les invités scannent un QR code et jouent depuis leur téléphone, sans compte ni installation. La télé sert d'écran commun.",
+  role: 'Conception du produit, architecture, pilotage du développement et mise en production.',
   facts: [
     { value: '11', label: 'jeux, du quiz à élimination au jeu de bluff' },
     { value: '8 983', label: 'questions et défis en ligne' },
-    { value: '342', label: 'scénarios de test rejoués dans un vrai navigateur' },
+    { value: '342', label: 'scénarios de test rejoués à chaque évolution' },
   ],
   points: [
-    "Temps réel : chaque partie est une salle hébergée sur Cloudflare (Durable Objects et WebSockets). Le serveur décide de tout, les téléphones ne font qu'afficher et répondre.",
-    "S'adapte à la soirée : seul ou à plusieurs, un téléphone par joueur ou un seul qui passe de main en main, avec ou sans télé, avec ou sans présentateur.",
-    'Fonctionne aussi sans Internet : un ordinateur peut héberger la partie sur le réseau local.',
-    'Comptes par lien magique, abonnement géré avec Stripe, contenus relus et validés par des scripts avant publication.',
+    "Temps réel sur Cloudflare : chaque partie est une salle isolée, le serveur fait autorité et les téléphones affichent.",
+    "Pensé pour le terrain : avec ou sans télé, un téléphone par joueur ou un seul pour tous, avec ou sans présentateur.",
+    "Un mode hors ligne sur réseau local, pour les salles sans connexion.",
+    'Comptes par lien magique et abonnement Stripe.',
   ],
-  stack: [
-    'TypeScript',
-    'Next.js',
-    'React',
-    'Tailwind CSS',
-    'Cloudflare Workers',
-    'Durable Objects',
-    'D1 + Drizzle',
-    'Stripe',
-    'Playwright',
-    'Vercel',
-  ],
+  stack: ['TypeScript', 'Next.js', 'React', 'Cloudflare Workers', 'Durable Objects', 'D1 + Drizzle', 'Stripe', 'Playwright', 'Vercel'],
   links: [{ label: 'Jouer à Hop Hop Hop', href: 'https://gameroom.fouzi-dev.fr/' }],
   shots: {
-    accueil: hopAccueil,
-    mobile: hopMobile,
-    salle: hopSalle,
     ascension: hopAscension,
+    telephone: hopTelephone,
+    salle: hopSalle,
     panel: hopPanel,
+    buzzer: hopBuzzer,
   },
 } as const;
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: 'pronos',
+    title: 'Pronostics France–Espagne',
+    tag: 'Club Med',
+    period: 'Juillet 2026',
+    hybrid: true,
+    pitch:
+      'Un jeu de pronostics pour les clients du Club Med, conçu et mis en ligne la veille de la demi-finale. Une affiche, un QR code, un score à donner depuis son téléphone.',
+    role: "Idée, conception, mise en ligne et exploitation le soir du match.",
+    result: '133 pronostics enregistrés en une soirée.',
+    points: [
+      'Cinq langues pour une clientèle internationale : français, anglais, espagnol, allemand, italien.',
+      "Anti-fraude : chaque pronostic est rapproché de la liste des clients de l'hôtel, une participation par personne et par téléphone.",
+      "Tableau de bord pour l'équipe : ouverture et fermeture des paris, suivi en direct, tirage au sort des gagnants.",
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Zod', 'Vercel'],
+    links: [{ label: 'Voir le jeu', href: 'https://prono-qr-code.vercel.app/' }],
+    shots: [
+      { src: pronoAdmin, alt: "Tableau de bord du jeu de pronostics : paris ouverts, compteur de participants, validation par la liste des présents (données de démonstration)", kind: 'wide', caption: "Le tableau de bord de l'équipe" },
+      { src: pronoFr, alt: 'Le jeu sur téléphone : choix du score France–Espagne et lots à gagner', kind: 'phone', caption: 'Côté client' },
+    ],
+  },
   {
     id: 'nikita-broux',
     title: 'Site de Nikita Broux, diététicienne',
     tag: 'Site client',
     period: '2026',
     pitch:
-      "La refonte du site d'une diététicienne installée en Belgique. Son ancien site Wix est remplacé par un site rapide, qu'elle met à jour elle-même.",
+      "La refonte du site d'une diététicienne installée en Belgique. Son ancien site Wix laisse place à un site rapide, qu'elle met à jour elle-même.",
+    role: 'Interlocuteur unique de la cliente : audit, devis, maquettes, réalisation, mise en ligne.',
+    result: "Affichage sur mobile passé de 31,5 secondes à moins de 2,5. Les 31 contenus existants repris sans perte de référencement.",
     points: [
-      "Audit avant de commencer : sur mobile, l'ancien site mettait 31,5 secondes à afficher son contenu principal. Le nouveau le fait en 0,7 à 2,2 secondes selon les pages.",
-      'Cahier des charges, devis, puis trois maquettes : la cliente en a choisi une et je l\'ai développée.',
-      'Ses 31 articles et recettes ont été repris, avec une redirection pour chaque ancienne adresse afin de garder le référencement acquis.',
-      'Un espace de gestion en français pour publier articles et recettes sans passer par moi.',
-      'Formulaire de contact, prise de rendez-vous par Doctoranytime, données structurées pour Google.',
+      'Audit du site existant, cahier des charges et trois maquettes avant la première ligne de code.',
+      'Une redirection pour chaque ancienne adresse, des données structurées pour Google.',
+      'Un espace de gestion en français : la cliente publie ses articles et ses recettes sans moi.',
     ],
-    stack: ['Next.js', 'Payload CMS', 'React', 'TypeScript', 'SQLite', 'Cloudflare R2', 'Resend'],
+    stack: ['Next.js', 'Payload CMS', 'React', 'TypeScript', 'SQLite', 'Cloudflare R2'],
     links: [{ label: 'Voir le site', href: 'https://www.nikitabroux-dieteticienne.be/' }],
     shots: [
       { src: nikitaAccueil, alt: "Page d'accueil du site de Nikita Broux : « Quand vos hormones bloquent tout, le poids résiste »", kind: 'wide' },
@@ -112,38 +129,20 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: 'pronos',
-    title: 'Pronostics France–Espagne',
-    tag: 'Club Med',
-    period: 'Juillet 2026',
-    pitch:
-      "La veille de la demi-finale France–Espagne, j'ai monté un jeu de pronostics pour les clients du Club Med où je travaillais. Une affiche, un QR code, et chacun donnait son score depuis son téléphone.",
-    points: [
-      'En français, anglais, espagnol, allemand et italien, pour une clientèle internationale.',
-      "Contre la triche : chaque pronostic est rapproché de la liste des clients de l'hôtel, avec une seule participation par personne et par téléphone.",
-      "Un tableau de bord pour l'équipe : ouverture et fermeture des paris, liste en direct, score final, tirage au sort des trois gagnants.",
-      "Affiche avec QR code générée par l'application, prête à imprimer.",
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Zod', 'Tailwind CSS', 'Vercel'],
-    links: [{ label: 'Voir le jeu', href: 'https://prono-qr-code.vercel.app/' }],
-    shots: [
-      { src: pronoFr, alt: 'Jeu de pronostics sur téléphone, en français : choix du score France–Espagne et lots à gagner', kind: 'phone' },
-      { src: pronoIt, alt: 'Le même écran en italien', kind: 'phone' },
-    ],
-  },
-  {
     id: 'shotnotif',
     title: 'ShotNotif',
     tag: 'Automatisation',
     period: '2026',
+    hybrid: true,
     pitch:
       "Un service qui prévient l'organisateur d'une soirée sur Telegram à chaque billet vendu sur la billetterie Shotgun.",
+    role: 'Conception, pilotage du développement et mise en ligne.',
+    result: 'En service sur shotnotif.com.',
     points: [
-      "L'organisateur colle sa clé Shotgun, choisit son bot et son salon Telegram, puis écrit son propre message de notification.",
-      'Un worker Cloudflare interroge les ventes et envoie une alerte pour chaque billet vendu.',
-      'Interface en plusieurs langues.',
+      "L'organisateur connecte sa billetterie, choisit son salon Telegram et rédige son propre message.",
+      'Un worker Cloudflare surveille les ventes et envoie une alerte par billet.',
     ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers', 'D1 (SQLite)', 'API Shotgun', 'API Telegram'],
+    stack: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'D1 (SQLite)', 'API Shotgun', 'API Telegram'],
     links: [
       { label: 'Voir ShotNotif', href: 'https://shotnotif.com' },
       { label: 'Code', href: 'https://github.com/YannisFouzi/shotgun-notifier' },
@@ -154,12 +153,14 @@ export const caseStudies: CaseStudy[] = [
     id: 'steam-actu',
     title: 'Steam Actu',
     tag: 'Application mobile',
-    period: '2026, en développement',
+    period: '2026 · en développement',
     pitch:
-      "Une application mobile qui suit l'actualité des jeux d'un joueur Steam : il connecte son compte, l'application récupère sa bibliothèque et lui envoie une notification à chaque nouveauté.",
+      "Une application mobile qui suit l'actualité des jeux d'un joueur Steam et lui envoie une notification à chaque nouveauté.",
+    role: 'Conception, pilotage du développement, hébergement.',
+    result: "L'API tourne en production sur mon serveur.",
     points: [
-      "L'application et son API sont deux projets distincts. L'API tourne sur mon propre serveur.",
-      'Tâches planifiées côté serveur pour surveiller les actualités, notifications push sur le téléphone.',
+      "L'application et son API sont deux projets distincts, déployés séparément.",
+      'Surveillance planifiée des actualités côté serveur, notifications push sur le téléphone.',
     ],
     stack: ['React Native', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Firebase', 'API Steam'],
     links: [
@@ -172,22 +173,25 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: 'merci-lille',
+    id: 'site-merci-lille',
     title: 'Site de Merci Lille',
     tag: 'Association',
     period: 'Depuis 2024',
+    hybrid: true,
     pitch:
-      "Le site de mon association d'événements musicaux, avec un espace d'administration pour publier les soirées et les photos.",
+      "Le site de mon association de soirées électroniques, avec un espace d'administration pour publier les événements et les photos.",
+    role: 'Conception, pilotage du développement, hébergement et maintenance.',
+    result: "En ligne depuis 2024. L'API a été rapatriée sur mon serveur sans interruption de service.",
     points: [
       'Le site et son API sont séparés ; les photos sont servies par Cloudinary.',
-      "L'API a d'abord tourné chez un hébergeur, puis je l'ai rapatriée sur mon serveur, sans interruption de service.",
+      "Images de l'API construites par GitHub Actions et déployées sur mon infrastructure.",
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Cloudinary'],
+    stack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Cloudinary'],
     links: [
       { label: 'Voir mercilille.com', href: 'https://mercilille.com/' },
       { label: 'Code', href: 'https://github.com/YannisFouzi/Merci-Lille' },
     ],
-    shots: [{ src: merciLille, alt: "Page d'accueil du site Merci Lille", kind: 'wide' }],
+    shots: [{ src: merciLille, alt: "Page d'accueil du site Merci Lille, avec les photos des soirées", kind: 'wide' }],
   },
 ];
 
@@ -252,7 +256,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'NX Creative',
     year: '2022',
-    text: "Page d'accueil réalisée pendant mon alternance dans cette agence marketing.",
+    text: "Page d'accueil de l'agence marketing où je suis chef de projet IT.",
     stack: 'React',
     href: 'https://nx.fouzi-dev.fr/',
     image: nx,
@@ -260,7 +264,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'Kekave Shop',
     year: '2021',
-    text: 'Boutique en ligne de démonstration, produits de pop culture.',
+    text: 'Boutique en ligne, produits de pop culture.',
     stack: 'WordPress, WooCommerce',
     href: 'https://kekaveshop.fouzi-dev.fr/',
     image: kekave,
@@ -268,7 +272,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'Annonceo',
     year: '2020',
-    text: 'Site de petites annonces entre particuliers, projet de formation.',
+    text: 'Site de petites annonces entre particuliers.',
     stack: 'PHP, MySQL',
     href: 'https://annonceophp.fouzi-dev.fr/',
     image: annonceo,
@@ -276,7 +280,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'Parimis',
     year: '2020',
-    text: "Site vitrine d'un hôtel, projet de formation.",
+    text: "Site vitrine d'un hôtel.",
     stack: 'HTML, CSS, JavaScript',
     href: 'https://parimis.fouzi-dev.fr/',
     image: parimis,
@@ -284,7 +288,7 @@ export const smallProjects: SmallProject[] = [
   {
     title: 'Tafraout',
     year: '2020',
-    text: "Mon premier site livré à un client, un restaurant, pendant mon stage.",
+    text: "Site vitrine livré à un restaurant.",
     stack: 'HTML, CSS, JavaScript',
     href: 'https://tafraout.fouzi-dev.fr/',
     image: tafraout,

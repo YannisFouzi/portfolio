@@ -1,7 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
 import type { CaseStudy } from '../data/projects';
 import Icon from './Icon.astro';
+import Shot from './Shot.astro';
 
 interface Props {
   study: CaseStudy;
@@ -9,33 +9,44 @@ interface Props {
   flip?: boolean;
 }
 const { study, flip = false } = Astro.props;
-const phones = study.shots.every((shot) => shot.kind === 'phone');
+const kinds = new Set(study.shots.map((shot) => shot.kind));
+const layout = kinds.size === 2 ? 'mixed' : kinds.has('phone') ? 'phones' : 'wide';
 ---
 
-<article class:list={['case', 'panel', { 'case--flip': flip }]} id={study.id}>
-  <div class:list={['case__media', { 'case__media--phones': phones }]}>
+<article class:list={['case', 'panel', `case--${layout}`, { 'case--flip': flip }]} id={study.id}>
+  <div class:list={['case__media', `case__media--${layout}`]}>
     {
       study.shots.map((shot) => (
-        <figure class:list={['frame', `case__shot--${shot.kind}`]}>
-          <Picture
-            src={shot.src}
-            formats={['avif']} fallbackFormat="webp"
-            widths={shot.kind === 'phone' ? [240, 360, 540] : [480, 800, 1200, 1600]}
-            sizes={shot.kind === 'phone' ? '(min-width: 52rem) 14rem, 42vw' : '(min-width: 52rem) 36rem, 92vw'}
-            alt={shot.alt}
-            loading="lazy"
-          />
-        </figure>
+        <Shot
+          class={`case__shot--${shot.kind}`}
+          src={shot.src}
+          alt={shot.alt}
+          caption={shot.caption}
+          widths={shot.kind === 'phone' ? [240, 360, 540, 780] : [480, 800, 1200, 1600]}
+          sizes={
+            shot.kind === 'phone'
+              ? '(min-width: 52rem) 14rem, 42vw'
+              : layout === 'mixed'
+                ? '(min-width: 52rem) 54rem, 92vw'
+                : '(min-width: 52rem) 40rem, 92vw'
+          }
+        />
       ))
     }
   </div>
   <div class="case__body">
-    <p class="case__meta">
+    <div class="case__lead">
+    <p class="case-meta">
       <span class="tag tag--accent">{study.tag}</span>
+      {study.hybrid && <span class="tag tag--red">Numérique × événementiel</span>}
       <span>{study.period}</span>
     </p>
     <h3>{study.title}</h3>
     <p class="case__pitch">{study.pitch}</p>
+    <p class="result"><strong>Résultat</strong>{study.result}</p>
+    </div>
+    <div class="case__detail">
+    <p class="case__role"><strong>Mon rôle :</strong> {study.role}</p>
     <ul class="bullets">
       {study.points.map((point) => <li>{point}</li>)}
     </ul>
@@ -52,6 +63,7 @@ const phones = study.shots.every((shot) => shot.kind === 'phone');
         ))
       }
     </p>
+    </div>
   </div>
 </article>
 
@@ -59,48 +71,75 @@ const phones = study.shots.every((shot) => shot.kind === 'phone');
   .case {
     display: grid;
     gap: 1.5rem 2.5rem;
-    scroll-margin-top: 5.5rem;
+    padding-top: calc(clamp(1.25rem, 3.5vw, 2.5rem) + 0.6rem);
+    box-shadow: inset 0 0.6rem 0 var(--accent), var(--shadow);
+    scroll-margin-top: 0.75rem;
   }
 
   @media (min-width: 52rem) {
     .case {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: start;
     }
 
     .case--flip .case__media {
       order: 2;
     }
+
+    /* capture large + téléphone : les images prennent toute la largeur, le texte passe dessous */
+    .case--mixed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case--mixed .case__body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1rem 2.5rem;
+    }
   }
 
   .case__media {
     display: grid;
     gap: 1rem;
+    align-items: start;
   }
 
   .case__media--phones {
-    grid-template-columns: repeat(2, minmax(0, 14rem));
+    grid-template-columns: repeat(2, minmax(0, 13rem));
     justify-content: center;
   }
 
-  .case__shot--phone {
+  .case__media--mixed :global(.case__shot--phone) {
+    max-width: 12rem;
+  }
+
+  /* une capture large et un téléphone côte à côte, à la même hauteur */
+  @media (min-width: 40rem) {
+    .case__media--mixed {
+      grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr);
+    }
+
+    .case__media--mixed :global(.case__shot--phone) {
+      max-width: none;
+    }
+
+    .case__media--mixed :global(.case__shot--wide img) {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .case :global(.case__shot--phone .frame) {
     border-radius: 1.25rem;
   }
 
-  .case__body {
+  .case__body,
+  .case__lead,
+  .case__detail {
     display: grid;
     gap: 1rem;
     justify-items: start;
-  }
-
-  .case__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.9rem;
-    color: var(--muted);
-    font-size: 0.9rem;
-    font-weight: 600;
+    align-content: start;
   }
 
   .case__pitch {
@@ -109,4 +148,7 @@ const phones = study.shots.every((shot) => shot.kind === 'phone');
     line-height: 1.5;
   }
 
+  .case__role {
+    font-size: 0.98rem;
+  }
 </style>
