@@ -54,6 +54,33 @@
           "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/wrapped(.*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/wrapped",
+      "destination": "https://gameroom.fouzi-dev.fr/wrapped"
+    },
+    {
+      "source": "/wrapped/:path*",
+      "destination": "https://gameroom.fouzi-dev.fr/wrapped/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://gameroom.fouzi-dev.fr/_next/:path*"
+    },
+    {
+      "source": "/fonts/:path*",
+      "destination": "https://gameroom.fouzi-dev.fr/fonts/:path*"
     }
   ]
 }
