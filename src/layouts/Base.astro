@@ -14,7 +14,9 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, facet, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// les pages sont générées en fichiers .html mais servies sans extension
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(cleanPath, site.url).href;
 const ogImage = new URL('/og.jpg', site.url).href;
 const person = {
   '@context': 'https://schema.org',
